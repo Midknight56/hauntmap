@@ -11,7 +11,7 @@ const PROD_PORT = Number(process.env.HAUNTMAP_PROD_PORT ?? 4373);
 const DEV_PORT = Number(process.env.HAUNTMAP_DEV_PORT ?? 4374);
 
 const launchOptions = {
-  args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"],
+  args: ["--mute-audio", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"],
 };
 
 export default defineConfig({
