@@ -7,8 +7,8 @@ export function renderStatus(message: string): ReactNode[] {
   return message.split("`").map((part, i) => (i % 2 === 1 ? <code key={i}>{part}</code> : part));
 }
 
-/** The comparison sentence alone (no extra words after it): the dock shows the same sentence, so the bar does not repeat it on screen. */
-const MIRRORED = /^Comparison ready: [^.]*\. Showing the (newer|earlier) snapshot\.$/;
+/** The comparison sentence or no-match sentence: the dock and search popup show them, so the floating bar does not repeat them on screen. */
+const MIRRORED = /^(Comparison ready: [^.]*\. Showing the (newer|earlier) snapshot\.|No module matches .*)$/;
 
 /**
  * The one live region of the app, written only through `store.actions.setStatus`. On the investigation screen it floats over

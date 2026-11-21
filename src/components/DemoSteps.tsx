@@ -96,7 +96,10 @@ export function DemoSteps({ store, registry }: Props): ReactElement | null {
       ask("next");
     } else {
       void callCompareHandoff(store, registry, { sample: "manor/after" }).then((result) => {
-        if (result === "done") store.actions.stepAction("compare", "done");
+        if (result === "done") {
+          store.actions.closePanel();
+          store.actions.stepAction("compare", "done");
+        }
       });
     }
   };

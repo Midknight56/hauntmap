@@ -1,5 +1,6 @@
 import { useLayoutEffect, useMemo, useRef, type ReactElement } from "react";
 import type { ImportRecord, Investigation } from "../contracts/types";
+import { getCompareStore } from "../features/compare/register";
 import { analysisApi, type AnalysisApi } from "../features/investigation/analysisApi";
 import { compareText, languageLabel, occurrencesOf, presetLine, relationHeading, relationSentence, targetText } from "../features/investigation/facts";
 import type { InvestigationStore, ViewState } from "../features/investigation/store";
@@ -96,7 +97,19 @@ function RelationCard({ store, state, api }: { store: InvestigationStore; state:
   if (selection.kind !== "relation") return <></>;
   const occurrences = occurrencesOf(inv.imports, selection.relationId);
   const record = occurrences[0];
-  if (record === undefined) return <p>This relation is not in the investigation.</p>;
+  if (record === undefined) {
+    const cs = getCompareStore();
+    const compare = cs?.getState();
+    const isRemoved =
+      compare?.status === "active" &&
+      compare.result?.removedRelations.some((r) => r.relationId === selection.relationId);
+    if (isRemoved) {
+      return (
+        <p>This relation was removed in the newer snapshot: it is no longer an import in this revision.</p>
+      );
+    }
+    return <p>This relation is not in the investigation.</p>;
+  }
   const chosen = occurrences.find((o) => o.occurrenceId === selection.occurrenceId);
   return (
     <>
@@ -167,7 +180,14 @@ export function inspectorTitle(state: ViewState): string {
       return selection.wing;
     case "relation": {
       const record = occurrencesOf(inv.imports, selection.relationId)[0];
-      return record === undefined ? "Inspector" : relationHeading(record);
+      if (record !== undefined) return relationHeading(record);
+      const cs = getCompareStore();
+      const compare = cs?.getState();
+      const removed =
+        compare?.status === "active"
+          ? compare.result?.removedRelations.find((r) => r.relationId === selection.relationId)
+          : undefined;
+      return removed ? (removed.to === null ? `${removed.from} \u2192 (removed)` : `${removed.from} imports ${removed.to}`) : "Inspector";
     }
   }
 }

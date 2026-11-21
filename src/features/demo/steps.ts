@@ -11,7 +11,7 @@ export const CHECKOUT_ID = "src/orders/checkout.ts";
 
 export const STEP_COPY: Record<DemoStepId, { title: string; instruction: string }> = {
   follow: { title: "Follow a dependency", instruction: "Select src/orders/checkout.ts and open one of its doors. A door is one import from that file to another file." },
-  loop: { title: "Reveal a loop", instruction: "Open Dependency loops and choose the loop of 3 modules." },
+  loop: { title: "Reveal a loop", instruction: "The looping corridor on the map already shows the cycle. Open Dependency loops and choose the loop of 3 modules." },
   compare: { title: "Compare revisions", instruction: "Load the revised manor and watch which door disappears." },
 };
 
