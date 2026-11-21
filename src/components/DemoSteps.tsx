@@ -126,11 +126,13 @@ export function DemoSteps({ store, registry }: Props): ReactElement | null {
             </div>
             <div className="step-actions">
               <button type="button" onClick={() => doIt(step.id)}>
-                Do it
+                {step.status === "done" ? "Replay" : "Do it"}
               </button>
-              <button type="button" onClick={() => store.actions.stepAction(step.id, "skip")}>
-                Skip
-              </button>
+              {step.status === "todo" ? (
+                <button type="button" onClick={() => store.actions.stepAction(step.id, "skip")}>
+                  Skip
+                </button>
+              ) : null}
             </div>
           </li>
         ))}
