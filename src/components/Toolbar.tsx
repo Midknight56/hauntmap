@@ -16,6 +16,16 @@ export const PRESET_HINTS: Record<Preset, string> = {
   "dynamic-inclusive": "dynamic-inclusive: imports that run and import() calls with a fixed path.",
 };
 
+/**
+ * The one plain line of each choice in the list: what the preset counts (blind test fixes of 22 November 2026). The list shows these
+ * lines while it is open; the closed select shows the short name, which is all that fits in its box.
+ */
+export const PRESET_CHOICES: Record<Preset, string> = {
+  "static-value": "static-value: counts imports that run",
+  "type-inclusive": "type-inclusive: also counts imports of types only",
+  "dynamic-inclusive": "dynamic-inclusive: also counts import() calls with a fixed path",
+};
+
 interface Props {
   store: InvestigationStore;
   registry: Registry;
@@ -68,6 +78,7 @@ export function Toolbar({ store, registry, search, trailing }: Props) {
   const reduced = state.motion === "reduce";
   const phone = usePhone();
   const [moreOpen, setMoreOpen] = useState(false);
+  const [choosing, setChoosing] = useState(false);
   const showControls = !phone || moreOpen;
 
   const onTabKey = (event: KeyboardEvent<HTMLButtonElement>): void => {
@@ -107,10 +118,29 @@ export function Toolbar({ store, registry, search, trailing }: Props) {
   const presetField = (
     <span className="toolbar-field">
       <label htmlFor={presetId}>Relation preset</label>
-      <select id={presetId} aria-label="Relation preset" aria-describedby={presetHintId} value={state.preset} onChange={(e) => store.actions.setPreset(e.target.value as Preset)}>
+      <select
+        id={presetId}
+        aria-label="Relation preset"
+        aria-describedby={presetHintId}
+        value={state.preset}
+        onPointerDown={() => setChoosing(true)}
+        onKeyDown={(e) => {
+          if (e.key === " " || e.key === "Enter" || e.key === "F4" || (e.altKey && e.key === "ArrowDown")) setChoosing(true);
+          else if (e.key === "Escape") setChoosing(false);
+        }}
+        onKeyUp={(e) => {
+          // The open list takes the key down of Escape; the key up reaches the select once the list has closed.
+          if (e.key === "Escape") setChoosing(false);
+        }}
+        onBlur={() => setChoosing(false)}
+        onChange={(e) => {
+          setChoosing(false);
+          store.actions.setPreset(e.target.value as Preset);
+        }}
+      >
         {PRESETS.map((preset) => (
           <option key={preset} value={preset}>
-            {preset}
+            {choosing ? PRESET_CHOICES[preset] : preset}
           </option>
         ))}
       </select>

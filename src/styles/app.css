@@ -1280,9 +1280,10 @@ button.toolbar-main {
     font-size: 16px;
   }
 
+  /* The map takes the first screen: what is left under the top bar, the search row and the tour strip (about 150 px with its gaps). */
   .view {
     order: 5;
-    height: min(280px, calc(100vh - 160px));
+    height: max(200px, calc(100svh - 270px));
     flex: none;
     border: 1px solid var(--wall-line);
     border-radius: var(--radius);
@@ -1326,6 +1327,44 @@ button.toolbar-main {
     text-align: center;
   }
 
+  /* The compact strip (blind test fixes of 22 November 2026): the title, the step now due and its Do it, with Show details beside it.
+     The words of the step, Skip and Close come with Show details. */
+  .steps-panel[data-compact] .step-text p,
+  .steps-panel[data-compact] .step-skip {
+    display: none;
+  }
+
+  .steps-panel[data-compact="step"] .steps-close,
+  .steps-panel[data-compact="done"] .steps-list {
+    display: none;
+  }
+
+  .steps-panel[data-compact] .panel-head h2 {
+    margin: 0;
+  }
+
+  .steps-panel[data-compact] .steps-list li {
+    padding-top: 4px;
+  }
+
+  .steps-panel[data-compact] .steps-list h3 {
+    margin: 0;
+  }
+
+  .steps-panel:not([data-compact]) .steps-details {
+    grid-column: 1 / -1;
+  }
+
+  .steps-details-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 8px;
+  }
+
+  .steps-details {
+    text-align: center;
+  }
+
   .dock-hint {
     order: 7;
     padding: 0;
@@ -1346,6 +1385,10 @@ button.toolbar-main {
 
   .legend {
     order: 8;
+    /* The page column may be shorter than its cards. The card keeps the height of its rows, so that the cards after it never sit on them
+       (blind test fixes of 22 November 2026, round 4). */
+    flex: none;
+    min-height: auto;
     display: flex;
     flex-direction: column;
     align-items: stretch;
@@ -1491,7 +1534,7 @@ button.toolbar-main {
   }
 
   .investigation[data-selection="on"] .view {
-    height: min(280px, calc(100vh - 160px));
+    height: max(200px, calc(100svh - 270px));
   }
 
   /* The evidence sheet is a card in the page under the map, and the page scrolls. It has no scrolling box of its own, so no line of

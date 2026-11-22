@@ -7,6 +7,7 @@ import type { Registry } from "../features/investigation/registry";
 import type { InvestigationStore } from "../features/investigation/store";
 import { watchRegistry } from "./registryBridge";
 import { selectModule, selectRelation } from "./selecting";
+import { usePhone } from "./useMediaQuery";
 import { useViewState } from "./useStore";
 
 export const SHOW_STEPS_ID = "show-steps";
@@ -57,6 +58,10 @@ export function DemoSteps({ store, registry }: Props): ReactElement | null {
   const watcher = watchRegistry(registry);
   useSyncExternalStore(watcher.subscribe, watcher.getVersion, watcher.getVersion);
   const [request, setRequest] = useState<{ kind: FocusRequest; n: number } | null>(null);
+  // On a phone the steps open as one compact strip so that the map keeps the screen; `Show details` opens the whole list.
+  const phone = usePhone();
+  const [detailsOpen, setDetailsOpen] = useState(false);
+  const detailsId = useId();
   const compareAvailable = registry.getHandoff("compare") !== null;
   const steps = state.steps === null ? null : compareAvailable ? withCompareStep(state.steps) : state.steps;
 
@@ -107,14 +112,20 @@ export function DemoSteps({ store, registry }: Props): ReactElement | null {
   const shown = visibleSteps(steps, compareAvailable);
   // The step the reader is on: the first one still to do. A phone shows only that one.
   const current = shown.find((s) => s.status === "todo")?.id ?? null;
+  const compact = phone && !detailsOpen ? (current === null ? "done" : "step") : undefined;
+  const detailsButton = phone ? (
+    <button type="button" className="steps-details" aria-expanded={detailsOpen} aria-controls={detailsId} onClick={() => setDetailsOpen((open) => !open)}>
+      {detailsOpen ? "Hide details" : "Show details"}
+    </button>
+  ) : null;
 
   return (
-    <section className="result-panel steps-panel" aria-label="Investigation steps">
+    <section className="result-panel steps-panel" aria-label="Investigation steps" data-compact={compact}>
       <div className="panel-head">
         <h2 id={headingId}>Investigate the manor</h2>
         <p className="panel-count">{stepsSummary(steps, compareAvailable)}</p>
       </div>
-      <ol className="steps-list" aria-labelledby={headingId} data-has-current={current === null ? undefined : ""}>
+      <ol className="steps-list" id={detailsId} aria-labelledby={headingId} data-has-current={current === null ? undefined : ""}>
         {shown.map((step) => (
           <li key={step.id} data-step={step.id} data-status={step.status} data-current={step.id === current ? "" : undefined}>
             <div className="step-text">
@@ -129,14 +140,16 @@ export function DemoSteps({ store, registry }: Props): ReactElement | null {
                 {step.status === "done" ? "Replay" : "Do it"}
               </button>
               {step.status === "todo" ? (
-                <button type="button" onClick={() => store.actions.stepAction(step.id, "skip")}>
+                <button type="button" className="step-skip" onClick={() => store.actions.stepAction(step.id, "skip")}>
                   Skip
                 </button>
               ) : null}
+              {step.id === current ? detailsButton : null}
             </div>
           </li>
         ))}
       </ol>
+      {current === null ? <div className="step-actions steps-details-row">{detailsButton}</div> : null}
       <button
         type="button"
         className="steps-close"
