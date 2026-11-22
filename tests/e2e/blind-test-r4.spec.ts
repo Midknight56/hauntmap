@@ -136,9 +136,6 @@ for (const size of [PHONE_360, { width: 1920, height: 1080 }]) {
 for (const size of [{ width: 1280, height: 720 }, { width: 1440, height: 900 }, { width: 1920, height: 1080 }]) {
   for (const state of ["the first view", "the changed door after the three steps"]) {
     test(`at ${size.width} x ${size.height}: the minimap covers no room it frames in ${state}`, async ({ page }) => {
-      // OPEN at 1280 x 720: the comparison dock makes the map shorter, the minimap rises with its lower edge and covers the room src/orders/checkout.ts.
-      // Framing the door again would move the rooms when a comparison starts, which snapshot-comparison 6.1 and compare.spec 6.3 ("rooms unmoved") forbid.
-      test.fixme(size.width === 1280 && state !== "the first view", "snapshot-comparison 6.1 keeps the camera when a comparison starts; see docs/acceptance/blind-test-fixes-2026-11-22-r4.md");
       await page.setViewportSize(size);
       await openManor(page);
       await settled(page);

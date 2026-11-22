@@ -540,6 +540,13 @@ button.toolbar-main {
   cursor: crosshair;
 }
 
+/* While a comparison is open its dock makes the map shorter and the lower right corner rises into the rooms the camera framed with the
+   changed door (the camera must not move when a comparison starts, snapshot-comparison 6.1). The upper right corner stays free of them. */
+.investigation[data-comparing] .minimap {
+  top: 16px;
+  bottom: auto;
+}
+
 .minimap-wing {
   fill: none;
   stroke: var(--ink);
