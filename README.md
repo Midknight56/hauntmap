@@ -48,10 +48,10 @@ pnpm verify:e2e
 
 | Suite | Count | Result |
 | --- | --- | --- |
-| unit, component and property tests (`pnpm verify`) | 1,738 in 143 files | pass |
-| browser tests, headless Chromium (`pnpm verify:e2e`) | 244 (1 more is skipped unless `HAUNTMAP_LIVE_NETWORK=1`) | pass |
+| unit, component and property tests (`pnpm verify`) | 1,809 in 152 files | pass |
+| browser tests, headless Chromium (`pnpm verify:e2e`) | 291 (1 more is skipped unless `HAUNTMAP_LIVE_NETWORK=1`) | pass |
 
-Both totals are from the runs of 20 November 2026 on one Windows PC (`docs/acceptance/gate-2026-11-20.md`).
+Both totals are from the runs of 24 November 2026 on one Windows PC (`docs/acceptance/gate-2026-11-24.md`).
 
 The MCP server and the command line tool:
 
