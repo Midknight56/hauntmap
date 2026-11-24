@@ -1,0 +1,1969 @@
+{
+  "comment": "Written by scripts/pack-samples.ts from the source text with a plain text scan of the import statements. The analyzer is not used.",
+  "modules": [
+    {
+      "id": "src/analysis/graph/cycles.ts"
+    },
+    {
+      "id": "src/analysis/graph/ids.ts"
+    },
+    {
+      "id": "src/analysis/graph/presets.ts"
+    },
+    {
+      "id": "src/analysis/graph/trace.ts"
+    },
+    {
+      "id": "src/analysis/index.ts"
+    },
+    {
+      "id": "src/analysis/parser/analyze.ts"
+    },
+    {
+      "id": "src/analysis/parser/extract.ts"
+    },
+    {
+      "id": "src/analysis/parser/paths.ts"
+    },
+    {
+      "id": "src/analysis/parser/resolve.ts"
+    },
+    {
+      "id": "src/analysis/parser/select.ts"
+    },
+    {
+      "id": "src/components/App.tsx"
+    },
+    {
+      "id": "src/components/Breadcrumb.tsx"
+    },
+    {
+      "id": "src/components/DemoSteps.tsx"
+    },
+    {
+      "id": "src/components/ErrorBoundary.tsx"
+    },
+    {
+      "id": "src/components/EvidenceTrail.tsx"
+    },
+    {
+      "id": "src/components/EvidenceView.tsx"
+    },
+    {
+      "id": "src/components/Inspector.tsx"
+    },
+    {
+      "id": "src/components/Landing.tsx"
+    },
+    {
+      "id": "src/components/Legend.tsx"
+    },
+    {
+      "id": "src/components/LoopsPanel.tsx"
+    },
+    {
+      "id": "src/components/MapView.tsx"
+    },
+    {
+      "id": "src/components/Minimap.tsx"
+    },
+    {
+      "id": "src/components/NamedList.tsx"
+    },
+    {
+      "id": "src/components/Search.tsx"
+    },
+    {
+      "id": "src/components/SourceExcerpt.tsx"
+    },
+    {
+      "id": "src/components/StatusRegion.tsx"
+    },
+    {
+      "id": "src/components/Toolbar.tsx"
+    },
+    {
+      "id": "src/components/Tooltip.tsx"
+    },
+    {
+      "id": "src/components/WhoImportsPanel.tsx"
+    },
+    {
+      "id": "src/components/cameraControls.ts"
+    },
+    {
+      "id": "src/components/devHook.ts"
+    },
+    {
+      "id": "src/components/focusTarget.ts"
+    },
+    {
+      "id": "src/components/main.tsx"
+    },
+    {
+      "id": "src/components/registryBridge.ts"
+    },
+    {
+      "id": "src/components/selecting.ts"
+    },
+    {
+      "id": "src/components/useReducedMotion.ts"
+    },
+    {
+      "id": "src/components/useStore.ts"
+    },
+    {
+      "id": "src/components/viewport.ts"
+    },
+    {
+      "id": "src/contracts/options.ts"
+    },
+    {
+      "id": "src/contracts/types.ts"
+    },
+    {
+      "id": "src/contracts/validate.ts"
+    },
+    {
+      "id": "src/features/demo/steps.ts"
+    },
+    {
+      "id": "src/features/demo/types.ts"
+    },
+    {
+      "id": "src/features/investigation/analysisApi.ts"
+    },
+    {
+      "id": "src/features/investigation/facts.ts"
+    },
+    {
+      "id": "src/features/investigation/handoffs.ts"
+    },
+    {
+      "id": "src/features/investigation/layoutClient.ts"
+    },
+    {
+      "id": "src/features/investigation/layoutRequest.ts"
+    },
+    {
+      "id": "src/features/investigation/legend.ts"
+    },
+    {
+      "id": "src/features/investigation/prefs.ts"
+    },
+    {
+      "id": "src/features/investigation/registry.ts"
+    },
+    {
+      "id": "src/features/investigation/search.ts"
+    },
+    {
+      "id": "src/features/investigation/selection.ts"
+    },
+    {
+      "id": "src/features/investigation/store.ts"
+    },
+    {
+      "id": "src/features/investigation/tooltip.ts"
+    },
+    {
+      "id": "src/features/investigation/wings.ts"
+    },
+    {
+      "id": "src/features/samples/loadSample.ts"
+    },
+    {
+      "id": "src/scene/adapter.ts"
+    },
+    {
+      "id": "src/scene/animation.ts"
+    },
+    {
+      "id": "src/scene/camera.ts"
+    },
+    {
+      "id": "src/scene/corridors.ts"
+    },
+    {
+      "id": "src/scene/culling.ts"
+    },
+    {
+      "id": "src/scene/doors.ts"
+    },
+    {
+      "id": "src/scene/elements.ts"
+    },
+    {
+      "id": "src/scene/fallback.ts"
+    },
+    {
+      "id": "src/scene/hitTest.ts"
+    },
+    {
+      "id": "src/scene/layers.ts"
+    },
+    {
+      "id": "src/scene/layout/badges.ts"
+    },
+    {
+      "id": "src/scene/layout/compute.ts"
+    },
+    {
+      "id": "src/scene/layout/dagre.ts"
+    },
+    {
+      "id": "src/scene/layout/doorsPlacement.ts"
+    },
+    {
+      "id": "src/scene/layout/engine.ts"
+    },
+    {
+      "id": "src/scene/layout/key.ts"
+    },
+    {
+      "id": "src/scene/layout/types.ts"
+    },
+    {
+      "id": "src/scene/rooms.ts"
+    },
+    {
+      "id": "src/scene/stateMap.ts"
+    },
+    {
+      "id": "src/scene/styles.ts"
+    },
+    {
+      "id": "src/scene/targets.ts"
+    },
+    {
+      "id": "src/scene/textures.ts"
+    },
+    {
+      "id": "src/scene/tickerGate.ts"
+    },
+    {
+      "id": "src/scene/types.ts"
+    },
+    {
+      "id": "src/workers/analysis.worker.ts"
+    },
+    {
+      "id": "src/workers/client.ts"
+    },
+    {
+      "id": "src/workers/layout.worker.ts"
+    }
+  ],
+  "imports": [
+    {
+      "from": "src/analysis/graph/cycles.ts",
+      "specifier": "../../contracts/types",
+      "line": 1,
+      "column": 1
+    },
+    {
+      "from": "src/analysis/graph/cycles.ts",
+      "specifier": "./presets",
+      "line": 2,
+      "column": 1
+    },
+    {
+      "from": "src/analysis/graph/ids.ts",
+      "specifier": "../../contracts/types",
+      "line": 1,
+      "column": 1
+    },
+    {
+      "from": "src/analysis/graph/presets.ts",
+      "specifier": "../../contracts/types",
+      "line": 1,
+      "column": 1
+    },
+    {
+      "from": "src/analysis/graph/trace.ts",
+      "specifier": "../../contracts/types",
+      "line": 1,
+      "column": 1
+    },
+    {
+      "from": "src/analysis/graph/trace.ts",
+      "specifier": "./presets",
+      "line": 2,
+      "column": 1
+    },
+    {
+      "from": "src/analysis/index.ts",
+      "specifier": "../contracts/options",
+      "line": 3,
+      "column": 1
+    },
+    {
+      "from": "src/analysis/index.ts",
+      "specifier": "./graph/cycles",
+      "line": 4,
+      "column": 1
+    },
+    {
+      "from": "src/analysis/index.ts",
+      "specifier": "./graph/ids",
+      "line": 5,
+      "column": 1
+    },
+    {
+      "from": "src/analysis/index.ts",
+      "specifier": "./graph/trace",
+      "line": 6,
+      "column": 1
+    },
+    {
+      "from": "src/analysis/index.ts",
+      "specifier": "./parser/analyze",
+      "line": 7,
+      "column": 1
+    },
+    {
+      "from": "src/analysis/index.ts",
+      "specifier": "./parser/analyze",
+      "line": 8,
+      "column": 1
+    },
+    {
+      "from": "src/analysis/index.ts",
+      "specifier": "./parser/select",
+      "line": 9,
+      "column": 1
+    },
+    {
+      "from": "src/analysis/index.ts",
+      "specifier": "./parser/select",
+      "line": 10,
+      "column": 1
+    },
+    {
+      "from": "src/analysis/parser/analyze.ts",
+      "specifier": "../../contracts/types",
+      "line": 1,
+      "column": 1
+    },
+    {
+      "from": "src/analysis/parser/analyze.ts",
+      "specifier": "../graph/ids",
+      "line": 9,
+      "column": 1
+    },
+    {
+      "from": "src/analysis/parser/analyze.ts",
+      "specifier": "./extract",
+      "line": 10,
+      "column": 1
+    },
+    {
+      "from": "src/analysis/parser/analyze.ts",
+      "specifier": "./paths",
+      "line": 11,
+      "column": 1
+    },
+    {
+      "from": "src/analysis/parser/analyze.ts",
+      "specifier": "./resolve",
+      "line": 12,
+      "column": 1
+    },
+    {
+      "from": "src/analysis/parser/extract.ts",
+      "specifier": "@babel/parser",
+      "line": 1,
+      "column": 1
+    },
+    {
+      "from": "src/analysis/parser/extract.ts",
+      "specifier": "@babel/parser",
+      "line": 2,
+      "column": 1
+    },
+    {
+      "from": "src/analysis/parser/extract.ts",
+      "specifier": "../../contracts/types",
+      "line": 3,
+      "column": 1
+    },
+    {
+      "from": "src/analysis/parser/resolve.ts",
+      "specifier": "../../contracts/types",
+      "line": 1,
+      "column": 1
+    },
+    {
+      "from": "src/analysis/parser/select.ts",
+      "specifier": "../../contracts/types",
+      "line": 1,
+      "column": 1
+    },
+    {
+      "from": "src/analysis/parser/select.ts",
+      "specifier": "./paths",
+      "line": 2,
+      "column": 1
+    },
+    {
+      "from": "src/components/App.tsx",
+      "specifier": "react",
+      "line": 1,
+      "column": 1
+    },
+    {
+      "from": "src/components/App.tsx",
+      "specifier": "../features/investigation/analysisApi",
+      "line": 2,
+      "column": 1
+    },
+    {
+      "from": "src/components/App.tsx",
+      "specifier": "../features/investigation/layoutClient",
+      "line": 3,
+      "column": 1
+    },
+    {
+      "from": "src/components/App.tsx",
+      "specifier": "../features/investigation/prefs",
+      "line": 4,
+      "column": 1
+    },
+    {
+      "from": "src/components/App.tsx",
+      "specifier": "../features/investigation/registry",
+      "line": 5,
+      "column": 1
+    },
+    {
+      "from": "src/components/App.tsx",
+      "specifier": "../features/investigation/store",
+      "line": 6,
+      "column": 1
+    },
+    {
+      "from": "src/components/App.tsx",
+      "specifier": "../features/samples/loadSample",
+      "line": 7,
+      "column": 1
+    },
+    {
+      "from": "src/components/App.tsx",
+      "specifier": "../scene/adapter",
+      "line": 8,
+      "column": 1
+    },
+    {
+      "from": "src/components/App.tsx",
+      "specifier": "../workers/client",
+      "line": 9,
+      "column": 1
+    },
+    {
+      "from": "src/components/App.tsx",
+      "specifier": "./devHook",
+      "line": 10,
+      "column": 1
+    },
+    {
+      "from": "src/components/App.tsx",
+      "specifier": "./DemoSteps",
+      "line": 11,
+      "column": 1
+    },
+    {
+      "from": "src/components/App.tsx",
+      "specifier": "./ErrorBoundary",
+      "line": 12,
+      "column": 1
+    },
+    {
+      "from": "src/components/App.tsx",
+      "specifier": "./EvidenceView",
+      "line": 13,
+      "column": 1
+    },
+    {
+      "from": "src/components/App.tsx",
+      "specifier": "./Inspector",
+      "line": 14,
+      "column": 1
+    },
+    {
+      "from": "src/components/App.tsx",
+      "specifier": "./Legend",
+      "line": 15,
+      "column": 1
+    },
+    {
+      "from": "src/components/App.tsx",
+      "specifier": "./LoopsPanel",
+      "line": 16,
+      "column": 1
+    },
+    {
+      "from": "src/components/App.tsx",
+      "specifier": "./Landing",
+      "line": 17,
+      "column": 1
+    },
+    {
+      "from": "src/components/App.tsx",
+      "specifier": "./MapView",
+      "line": 18,
+      "column": 1
+    },
+    {
+      "from": "src/components/App.tsx",
+      "specifier": "./Search",
+      "line": 19,
+      "column": 1
+    },
+    {
+      "from": "src/components/App.tsx",
+      "specifier": "./StatusRegion",
+      "line": 20,
+      "column": 1
+    },
+    {
+      "from": "src/components/App.tsx",
+      "specifier": "./Toolbar",
+      "line": 21,
+      "column": 1
+    },
+    {
+      "from": "src/components/App.tsx",
+      "specifier": "./useReducedMotion",
+      "line": 22,
+      "column": 1
+    },
+    {
+      "from": "src/components/App.tsx",
+      "specifier": "./useStore",
+      "line": 23,
+      "column": 1
+    },
+    {
+      "from": "src/components/App.tsx",
+      "specifier": "./WhoImportsPanel",
+      "line": 24,
+      "column": 1
+    },
+    {
+      "from": "src/components/Breadcrumb.tsx",
+      "specifier": "../features/investigation/store",
+      "line": 1,
+      "column": 1
+    },
+    {
+      "from": "src/components/Breadcrumb.tsx",
+      "specifier": "./useStore",
+      "line": 2,
+      "column": 1
+    },
+    {
+      "from": "src/components/DemoSteps.tsx",
+      "specifier": "react",
+      "line": 1,
+      "column": 1
+    },
+    {
+      "from": "src/components/DemoSteps.tsx",
+      "specifier": "../features/demo/steps",
+      "line": 2,
+      "column": 1
+    },
+    {
+      "from": "src/components/DemoSteps.tsx",
+      "specifier": "../features/demo/types",
+      "line": 3,
+      "column": 1
+    },
+    {
+      "from": "src/components/DemoSteps.tsx",
+      "specifier": "../features/investigation/handoffs",
+      "line": 4,
+      "column": 1
+    },
+    {
+      "from": "src/components/DemoSteps.tsx",
+      "specifier": "../features/investigation/registry",
+      "line": 5,
+      "column": 1
+    },
+    {
+      "from": "src/components/DemoSteps.tsx",
+      "specifier": "../features/investigation/store",
+      "line": 6,
+      "column": 1
+    },
+    {
+      "from": "src/components/DemoSteps.tsx",
+      "specifier": "./registryBridge",
+      "line": 7,
+      "column": 1
+    },
+    {
+      "from": "src/components/DemoSteps.tsx",
+      "specifier": "./selecting",
+      "line": 8,
+      "column": 1
+    },
+    {
+      "from": "src/components/DemoSteps.tsx",
+      "specifier": "./useStore",
+      "line": 9,
+      "column": 1
+    },
+    {
+      "from": "src/components/ErrorBoundary.tsx",
+      "specifier": "react",
+      "line": 1,
+      "column": 1
+    },
+    {
+      "from": "src/components/ErrorBoundary.tsx",
+      "specifier": "./devHook",
+      "line": 2,
+      "column": 1
+    },
+    {
+      "from": "src/components/EvidenceTrail.tsx",
+      "specifier": "react",
+      "line": 1,
+      "column": 1
+    },
+    {
+      "from": "src/components/EvidenceTrail.tsx",
+      "specifier": "../features/investigation/selection",
+      "line": 2,
+      "column": 1
+    },
+    {
+      "from": "src/components/EvidenceTrail.tsx",
+      "specifier": "../features/investigation/store",
+      "line": 3,
+      "column": 1
+    },
+    {
+      "from": "src/components/EvidenceTrail.tsx",
+      "specifier": "../features/investigation/facts",
+      "line": 4,
+      "column": 1
+    },
+    {
+      "from": "src/components/EvidenceTrail.tsx",
+      "specifier": "./selecting",
+      "line": 5,
+      "column": 1
+    },
+    {
+      "from": "src/components/EvidenceTrail.tsx",
+      "specifier": "./useStore",
+      "line": 6,
+      "column": 1
+    },
+    {
+      "from": "src/components/EvidenceView.tsx",
+      "specifier": "react",
+      "line": 1,
+      "column": 1
+    },
+    {
+      "from": "src/components/EvidenceView.tsx",
+      "specifier": "../contracts/types",
+      "line": 2,
+      "column": 1
+    },
+    {
+      "from": "src/components/EvidenceView.tsx",
+      "specifier": "../features/investigation/analysisApi",
+      "line": 3,
+      "column": 1
+    },
+    {
+      "from": "src/components/EvidenceView.tsx",
+      "specifier": "../features/investigation/facts",
+      "line": 4,
+      "column": 1
+    },
+    {
+      "from": "src/components/EvidenceView.tsx",
+      "specifier": "../features/investigation/store",
+      "line": 5,
+      "column": 1
+    },
+    {
+      "from": "src/components/EvidenceView.tsx",
+      "specifier": "../features/investigation/wings",
+      "line": 6,
+      "column": 1
+    },
+    {
+      "from": "src/components/EvidenceView.tsx",
+      "specifier": "./NamedList",
+      "line": 7,
+      "column": 1
+    },
+    {
+      "from": "src/components/EvidenceView.tsx",
+      "specifier": "./selecting",
+      "line": 8,
+      "column": 1
+    },
+    {
+      "from": "src/components/EvidenceView.tsx",
+      "specifier": "./useStore",
+      "line": 9,
+      "column": 1
+    },
+    {
+      "from": "src/components/Inspector.tsx",
+      "specifier": "react",
+      "line": 1,
+      "column": 1
+    },
+    {
+      "from": "src/components/Inspector.tsx",
+      "specifier": "../contracts/types",
+      "line": 2,
+      "column": 1
+    },
+    {
+      "from": "src/components/Inspector.tsx",
+      "specifier": "../features/investigation/analysisApi",
+      "line": 3,
+      "column": 1
+    },
+    {
+      "from": "src/components/Inspector.tsx",
+      "specifier": "../features/investigation/facts",
+      "line": 4,
+      "column": 1
+    },
+    {
+      "from": "src/components/Inspector.tsx",
+      "specifier": "../features/investigation/store",
+      "line": 5,
+      "column": 1
+    },
+    {
+      "from": "src/components/Inspector.tsx",
+      "specifier": "../features/investigation/wings",
+      "line": 6,
+      "column": 1
+    },
+    {
+      "from": "src/components/Inspector.tsx",
+      "specifier": "./EvidenceTrail",
+      "line": 7,
+      "column": 1
+    },
+    {
+      "from": "src/components/Inspector.tsx",
+      "specifier": "./NamedList",
+      "line": 8,
+      "column": 1
+    },
+    {
+      "from": "src/components/Inspector.tsx",
+      "specifier": "./selecting",
+      "line": 9,
+      "column": 1
+    },
+    {
+      "from": "src/components/Inspector.tsx",
+      "specifier": "./SourceExcerpt",
+      "line": 10,
+      "column": 1
+    },
+    {
+      "from": "src/components/Inspector.tsx",
+      "specifier": "./useStore",
+      "line": 11,
+      "column": 1
+    },
+    {
+      "from": "src/components/Legend.tsx",
+      "specifier": "react",
+      "line": 1,
+      "column": 1
+    },
+    {
+      "from": "src/components/Legend.tsx",
+      "specifier": "../features/investigation/legend",
+      "line": 2,
+      "column": 1
+    },
+    {
+      "from": "src/components/Legend.tsx",
+      "specifier": "../features/investigation/registry",
+      "line": 3,
+      "column": 1
+    },
+    {
+      "from": "src/components/Legend.tsx",
+      "specifier": "../features/investigation/store",
+      "line": 4,
+      "column": 1
+    },
+    {
+      "from": "src/components/Legend.tsx",
+      "specifier": "./useStore",
+      "line": 5,
+      "column": 1
+    },
+    {
+      "from": "src/components/LoopsPanel.tsx",
+      "specifier": "react",
+      "line": 1,
+      "column": 1
+    },
+    {
+      "from": "src/components/LoopsPanel.tsx",
+      "specifier": "../contracts/types",
+      "line": 2,
+      "column": 1
+    },
+    {
+      "from": "src/components/LoopsPanel.tsx",
+      "specifier": "../features/investigation/store",
+      "line": 3,
+      "column": 1
+    },
+    {
+      "from": "src/components/LoopsPanel.tsx",
+      "specifier": "./useStore",
+      "line": 4,
+      "column": 1
+    },
+    {
+      "from": "src/components/MapView.tsx",
+      "specifier": "react",
+      "line": 1,
+      "column": 1
+    },
+    {
+      "from": "src/components/MapView.tsx",
+      "specifier": "../features/investigation/store",
+      "line": 2,
+      "column": 1
+    },
+    {
+      "from": "src/components/MapView.tsx",
+      "specifier": "../scene/camera",
+      "line": 3,
+      "column": 1
+    },
+    {
+      "from": "src/components/MapView.tsx",
+      "specifier": "./focusTarget",
+      "line": 4,
+      "column": 1
+    },
+    {
+      "from": "src/components/MapView.tsx",
+      "specifier": "../scene/adapter",
+      "line": 5,
+      "column": 1
+    },
+    {
+      "from": "src/components/MapView.tsx",
+      "specifier": "../scene/types",
+      "line": 6,
+      "column": 1
+    },
+    {
+      "from": "src/components/MapView.tsx",
+      "specifier": "./Breadcrumb",
+      "line": 7,
+      "column": 1
+    },
+    {
+      "from": "src/components/MapView.tsx",
+      "specifier": "./cameraControls",
+      "line": 8,
+      "column": 1
+    },
+    {
+      "from": "src/components/MapView.tsx",
+      "specifier": "./devHook",
+      "line": 9,
+      "column": 1
+    },
+    {
+      "from": "src/components/MapView.tsx",
+      "specifier": "./Minimap",
+      "line": 10,
+      "column": 1
+    },
+    {
+      "from": "src/components/MapView.tsx",
+      "specifier": "./Tooltip",
+      "line": 11,
+      "column": 1
+    },
+    {
+      "from": "src/components/MapView.tsx",
+      "specifier": "./useReducedMotion",
+      "line": 12,
+      "column": 1
+    },
+    {
+      "from": "src/components/MapView.tsx",
+      "specifier": "./useStore",
+      "line": 13,
+      "column": 1
+    },
+    {
+      "from": "src/components/MapView.tsx",
+      "specifier": "./viewport",
+      "line": 14,
+      "column": 1
+    },
+    {
+      "from": "src/components/Minimap.tsx",
+      "specifier": "react",
+      "line": 1,
+      "column": 1
+    },
+    {
+      "from": "src/components/Minimap.tsx",
+      "specifier": "../features/investigation/store",
+      "line": 2,
+      "column": 1
+    },
+    {
+      "from": "src/components/Minimap.tsx",
+      "specifier": "./useStore",
+      "line": 3,
+      "column": 1
+    },
+    {
+      "from": "src/components/Minimap.tsx",
+      "specifier": "./viewport",
+      "line": 4,
+      "column": 1
+    },
+    {
+      "from": "src/components/NamedList.tsx",
+      "specifier": "react",
+      "line": 1,
+      "column": 1
+    },
+    {
+      "from": "src/components/Search.tsx",
+      "specifier": "react",
+      "line": 1,
+      "column": 1
+    },
+    {
+      "from": "src/components/Search.tsx",
+      "specifier": "../features/investigation/search",
+      "line": 2,
+      "column": 1
+    },
+    {
+      "from": "src/components/Search.tsx",
+      "specifier": "../features/investigation/store",
+      "line": 3,
+      "column": 1
+    },
+    {
+      "from": "src/components/Search.tsx",
+      "specifier": "./Inspector",
+      "line": 4,
+      "column": 1
+    },
+    {
+      "from": "src/components/Search.tsx",
+      "specifier": "./selecting",
+      "line": 5,
+      "column": 1
+    },
+    {
+      "from": "src/components/Search.tsx",
+      "specifier": "./useStore",
+      "line": 6,
+      "column": 1
+    },
+    {
+      "from": "src/components/SourceExcerpt.tsx",
+      "specifier": "react",
+      "line": 1,
+      "column": 1
+    },
+    {
+      "from": "src/components/StatusRegion.tsx",
+      "specifier": "react",
+      "line": 1,
+      "column": 1
+    },
+    {
+      "from": "src/components/StatusRegion.tsx",
+      "specifier": "../features/investigation/store",
+      "line": 2,
+      "column": 1
+    },
+    {
+      "from": "src/components/StatusRegion.tsx",
+      "specifier": "./useStore",
+      "line": 3,
+      "column": 1
+    },
+    {
+      "from": "src/components/Toolbar.tsx",
+      "specifier": "react",
+      "line": 1,
+      "column": 1
+    },
+    {
+      "from": "src/components/Toolbar.tsx",
+      "specifier": "../contracts/types",
+      "line": 2,
+      "column": 1
+    },
+    {
+      "from": "src/components/Toolbar.tsx",
+      "specifier": "../features/investigation/registry",
+      "line": 3,
+      "column": 1
+    },
+    {
+      "from": "src/components/Toolbar.tsx",
+      "specifier": "../features/investigation/store",
+      "line": 4,
+      "column": 1
+    },
+    {
+      "from": "src/components/Toolbar.tsx",
+      "specifier": "./cameraControls",
+      "line": 5,
+      "column": 1
+    },
+    {
+      "from": "src/components/Toolbar.tsx",
+      "specifier": "./registryBridge",
+      "line": 6,
+      "column": 1
+    },
+    {
+      "from": "src/components/Toolbar.tsx",
+      "specifier": "./useStore",
+      "line": 7,
+      "column": 1
+    },
+    {
+      "from": "src/components/Tooltip.tsx",
+      "specifier": "react",
+      "line": 1,
+      "column": 1
+    },
+    {
+      "from": "src/components/Tooltip.tsx",
+      "specifier": "../features/investigation/analysisApi",
+      "line": 2,
+      "column": 1
+    },
+    {
+      "from": "src/components/Tooltip.tsx",
+      "specifier": "../features/investigation/tooltip",
+      "line": 3,
+      "column": 1
+    },
+    {
+      "from": "src/components/Tooltip.tsx",
+      "specifier": "../features/investigation/store",
+      "line": 4,
+      "column": 1
+    },
+    {
+      "from": "src/components/Tooltip.tsx",
+      "specifier": "../scene/types",
+      "line": 5,
+      "column": 1
+    },
+    {
+      "from": "src/components/Tooltip.tsx",
+      "specifier": "./useStore",
+      "line": 6,
+      "column": 1
+    },
+    {
+      "from": "src/components/WhoImportsPanel.tsx",
+      "specifier": "react",
+      "line": 1,
+      "column": 1
+    },
+    {
+      "from": "src/components/WhoImportsPanel.tsx",
+      "specifier": "../features/investigation/store",
+      "line": 2,
+      "column": 1
+    },
+    {
+      "from": "src/components/WhoImportsPanel.tsx",
+      "specifier": "./NamedList",
+      "line": 3,
+      "column": 1
+    },
+    {
+      "from": "src/components/WhoImportsPanel.tsx",
+      "specifier": "./useStore",
+      "line": 4,
+      "column": 1
+    },
+    {
+      "from": "src/components/cameraControls.ts",
+      "specifier": "../features/investigation/store",
+      "line": 1,
+      "column": 1
+    },
+    {
+      "from": "src/components/cameraControls.ts",
+      "specifier": "../scene/camera",
+      "line": 2,
+      "column": 1
+    },
+    {
+      "from": "src/components/cameraControls.ts",
+      "specifier": "./viewport",
+      "line": 3,
+      "column": 1
+    },
+    {
+      "from": "src/components/devHook.ts",
+      "specifier": "react",
+      "line": 1,
+      "column": 1
+    },
+    {
+      "from": "src/components/devHook.ts",
+      "specifier": "../contracts/types",
+      "line": 2,
+      "column": 1
+    },
+    {
+      "from": "src/components/devHook.ts",
+      "specifier": "../features/investigation/registry",
+      "line": 3,
+      "column": 1
+    },
+    {
+      "from": "src/components/devHook.ts",
+      "specifier": "../features/investigation/store",
+      "line": 4,
+      "column": 1
+    },
+    {
+      "from": "src/components/devHook.ts",
+      "specifier": "../scene/types",
+      "line": 5,
+      "column": 1
+    },
+    {
+      "from": "src/components/focusTarget.ts",
+      "specifier": "../contracts/types",
+      "line": 1,
+      "column": 1
+    },
+    {
+      "from": "src/components/focusTarget.ts",
+      "specifier": "../features/investigation/wings",
+      "line": 2,
+      "column": 1
+    },
+    {
+      "from": "src/components/focusTarget.ts",
+      "specifier": "../features/investigation/selection",
+      "line": 3,
+      "column": 1
+    },
+    {
+      "from": "src/components/focusTarget.ts",
+      "specifier": "../scene/layout/types",
+      "line": 4,
+      "column": 1
+    },
+    {
+      "from": "src/components/focusTarget.ts",
+      "specifier": "../scene/types",
+      "line": 5,
+      "column": 1
+    },
+    {
+      "from": "src/components/main.tsx",
+      "specifier": "react",
+      "line": 1,
+      "column": 1
+    },
+    {
+      "from": "src/components/main.tsx",
+      "specifier": "react-dom/client",
+      "line": 2,
+      "column": 1
+    },
+    {
+      "from": "src/components/main.tsx",
+      "specifier": "../styles/tokens.css",
+      "line": 3,
+      "column": 1
+    },
+    {
+      "from": "src/components/main.tsx",
+      "specifier": "../styles/app.css",
+      "line": 4,
+      "column": 1
+    },
+    {
+      "from": "src/components/main.tsx",
+      "specifier": "./App",
+      "line": 5,
+      "column": 1
+    },
+    {
+      "from": "src/components/registryBridge.ts",
+      "specifier": "../features/investigation/registry",
+      "line": 1,
+      "column": 1
+    },
+    {
+      "from": "src/components/selecting.ts",
+      "specifier": "../contracts/types",
+      "line": 1,
+      "column": 1
+    },
+    {
+      "from": "src/components/selecting.ts",
+      "specifier": "../features/investigation/store",
+      "line": 2,
+      "column": 1
+    },
+    {
+      "from": "src/components/selecting.ts",
+      "specifier": "../features/investigation/wings",
+      "line": 3,
+      "column": 1
+    },
+    {
+      "from": "src/components/useReducedMotion.ts",
+      "specifier": "react",
+      "line": 1,
+      "column": 1
+    },
+    {
+      "from": "src/components/useReducedMotion.ts",
+      "specifier": "../features/investigation/prefs",
+      "line": 2,
+      "column": 1
+    },
+    {
+      "from": "src/components/useStore.ts",
+      "specifier": "react",
+      "line": 1,
+      "column": 1
+    },
+    {
+      "from": "src/components/useStore.ts",
+      "specifier": "../features/investigation/store",
+      "line": 2,
+      "column": 1
+    },
+    {
+      "from": "src/components/viewport.ts",
+      "specifier": "../scene/camera",
+      "line": 1,
+      "column": 1
+    },
+    {
+      "from": "src/contracts/options.ts",
+      "specifier": "./types",
+      "line": 1,
+      "column": 1
+    },
+    {
+      "from": "src/features/demo/steps.ts",
+      "specifier": "../investigation/store",
+      "line": 1,
+      "column": 1
+    },
+    {
+      "from": "src/features/demo/steps.ts",
+      "specifier": "./types",
+      "line": 2,
+      "column": 1
+    },
+    {
+      "from": "src/features/investigation/analysisApi.ts",
+      "specifier": "../../analysis",
+      "line": 1,
+      "column": 1
+    },
+    {
+      "from": "src/features/investigation/analysisApi.ts",
+      "specifier": "../../analysis/graph/presets",
+      "line": 2,
+      "column": 1
+    },
+    {
+      "from": "src/features/investigation/analysisApi.ts",
+      "specifier": "../../contracts/types",
+      "line": 3,
+      "column": 1
+    },
+    {
+      "from": "src/features/investigation/facts.ts",
+      "specifier": "../../contracts/types",
+      "line": 1,
+      "column": 1
+    },
+    {
+      "from": "src/features/investigation/handoffs.ts",
+      "specifier": "../../contracts/types",
+      "line": 1,
+      "column": 1
+    },
+    {
+      "from": "src/features/investigation/handoffs.ts",
+      "specifier": "./store",
+      "line": 2,
+      "column": 1
+    },
+    {
+      "from": "src/features/investigation/layoutClient.ts",
+      "specifier": "../../scene/layout/types",
+      "line": 1,
+      "column": 1
+    },
+    {
+      "from": "src/features/investigation/layoutRequest.ts",
+      "specifier": "../../contracts/types",
+      "line": 1,
+      "column": 1
+    },
+    {
+      "from": "src/features/investigation/layoutRequest.ts",
+      "specifier": "../../scene/layout/types",
+      "line": 2,
+      "column": 1
+    },
+    {
+      "from": "src/features/investigation/layoutRequest.ts",
+      "specifier": "./analysisApi",
+      "line": 3,
+      "column": 1
+    },
+    {
+      "from": "src/features/investigation/layoutRequest.ts",
+      "specifier": "./wings",
+      "line": 4,
+      "column": 1
+    },
+    {
+      "from": "src/features/investigation/legend.ts",
+      "specifier": "./registry",
+      "line": 1,
+      "column": 1
+    },
+    {
+      "from": "src/features/investigation/prefs.ts",
+      "specifier": "../../contracts/types",
+      "line": 1,
+      "column": 1
+    },
+    {
+      "from": "src/features/investigation/registry.ts",
+      "specifier": "react",
+      "line": 1,
+      "column": 1
+    },
+    {
+      "from": "src/features/investigation/registry.ts",
+      "specifier": "./handoffs",
+      "line": 2,
+      "column": 1
+    },
+    {
+      "from": "src/features/investigation/registry.ts",
+      "specifier": "./store",
+      "line": 3,
+      "column": 1
+    },
+    {
+      "from": "src/features/investigation/selection.ts",
+      "specifier": "../../contracts/types",
+      "line": 1,
+      "column": 1
+    },
+    {
+      "from": "src/features/investigation/store.ts",
+      "specifier": "../../contracts/types",
+      "line": 1,
+      "column": 1
+    },
+    {
+      "from": "src/features/investigation/store.ts",
+      "specifier": "../../scene/layout/types",
+      "line": 2,
+      "column": 1
+    },
+    {
+      "from": "src/features/investigation/store.ts",
+      "specifier": "../demo/types",
+      "line": 3,
+      "column": 1
+    },
+    {
+      "from": "src/features/investigation/store.ts",
+      "specifier": "./analysisApi",
+      "line": 4,
+      "column": 1
+    },
+    {
+      "from": "src/features/investigation/store.ts",
+      "specifier": "./layoutClient",
+      "line": 5,
+      "column": 1
+    },
+    {
+      "from": "src/features/investigation/store.ts",
+      "specifier": "./prefs",
+      "line": 6,
+      "column": 1
+    },
+    {
+      "from": "src/features/investigation/store.ts",
+      "specifier": "./selection",
+      "line": 7,
+      "column": 1
+    },
+    {
+      "from": "src/features/investigation/store.ts",
+      "specifier": "./layoutRequest",
+      "line": 8,
+      "column": 1
+    },
+    {
+      "from": "src/features/investigation/store.ts",
+      "specifier": "./wings",
+      "line": 9,
+      "column": 1
+    },
+    {
+      "from": "src/features/investigation/tooltip.ts",
+      "specifier": "../../contracts/types",
+      "line": 1,
+      "column": 1
+    },
+    {
+      "from": "src/features/investigation/tooltip.ts",
+      "specifier": "../../scene/types",
+      "line": 2,
+      "column": 1
+    },
+    {
+      "from": "src/features/investigation/tooltip.ts",
+      "specifier": "./analysisApi",
+      "line": 3,
+      "column": 1
+    },
+    {
+      "from": "src/features/investigation/tooltip.ts",
+      "specifier": "./facts",
+      "line": 4,
+      "column": 1
+    },
+    {
+      "from": "src/features/investigation/tooltip.ts",
+      "specifier": "./legend",
+      "line": 5,
+      "column": 1
+    },
+    {
+      "from": "src/features/investigation/tooltip.ts",
+      "specifier": "./selection",
+      "line": 6,
+      "column": 1
+    },
+    {
+      "from": "src/features/investigation/tooltip.ts",
+      "specifier": "./wings",
+      "line": 7,
+      "column": 1
+    },
+    {
+      "from": "src/features/investigation/wings.ts",
+      "specifier": "../../contracts/types",
+      "line": 1,
+      "column": 1
+    },
+    {
+      "from": "src/features/investigation/wings.ts",
+      "specifier": "./analysisApi",
+      "line": 2,
+      "column": 1
+    },
+    {
+      "from": "src/features/samples/loadSample.ts",
+      "specifier": "../../contracts/options",
+      "line": 1,
+      "column": 1
+    },
+    {
+      "from": "src/features/samples/loadSample.ts",
+      "specifier": "../../contracts/types",
+      "line": 2,
+      "column": 1
+    },
+    {
+      "from": "src/features/samples/loadSample.ts",
+      "specifier": "../../workers/client",
+      "line": 3,
+      "column": 1
+    },
+    {
+      "from": "src/features/samples/loadSample.ts",
+      "specifier": "../investigation/store",
+      "line": 4,
+      "column": 1
+    },
+    {
+      "from": "src/scene/adapter.ts",
+      "specifier": "pixi.js",
+      "line": 1,
+      "column": 1
+    },
+    {
+      "from": "src/scene/adapter.ts",
+      "specifier": "./animation",
+      "line": 2,
+      "column": 1
+    },
+    {
+      "from": "src/scene/adapter.ts",
+      "specifier": "./corridors",
+      "line": 3,
+      "column": 1
+    },
+    {
+      "from": "src/scene/adapter.ts",
+      "specifier": "./doors",
+      "line": 4,
+      "column": 1
+    },
+    {
+      "from": "src/scene/adapter.ts",
+      "specifier": "./elements",
+      "line": 5,
+      "column": 1
+    },
+    {
+      "from": "src/scene/adapter.ts",
+      "specifier": "./hitTest",
+      "line": 6,
+      "column": 1
+    },
+    {
+      "from": "src/scene/adapter.ts",
+      "specifier": "./rooms",
+      "line": 7,
+      "column": 1
+    },
+    {
+      "from": "src/scene/adapter.ts",
+      "specifier": "./stateMap",
+      "line": 8,
+      "column": 1
+    },
+    {
+      "from": "src/scene/adapter.ts",
+      "specifier": "./styles",
+      "line": 9,
+      "column": 1
+    },
+    {
+      "from": "src/scene/adapter.ts",
+      "specifier": "./camera",
+      "line": 10,
+      "column": 1
+    },
+    {
+      "from": "src/scene/adapter.ts",
+      "specifier": "./culling",
+      "line": 11,
+      "column": 1
+    },
+    {
+      "from": "src/scene/adapter.ts",
+      "specifier": "./fallback",
+      "line": 12,
+      "column": 1
+    },
+    {
+      "from": "src/scene/adapter.ts",
+      "specifier": "./layers",
+      "line": 13,
+      "column": 1
+    },
+    {
+      "from": "src/scene/adapter.ts",
+      "specifier": "./layout/types",
+      "line": 14,
+      "column": 1
+    },
+    {
+      "from": "src/scene/adapter.ts",
+      "specifier": "./targets",
+      "line": 15,
+      "column": 1
+    },
+    {
+      "from": "src/scene/adapter.ts",
+      "specifier": "./textures",
+      "line": 16,
+      "column": 1
+    },
+    {
+      "from": "src/scene/adapter.ts",
+      "specifier": "./tickerGate",
+      "line": 17,
+      "column": 1
+    },
+    {
+      "from": "src/scene/adapter.ts",
+      "specifier": "./types",
+      "line": 18,
+      "column": 1
+    },
+    {
+      "from": "src/scene/adapter.ts",
+      "specifier": "./types",
+      "line": 20,
+      "column": 1
+    },
+    {
+      "from": "src/scene/camera.ts",
+      "specifier": "./layout/types",
+      "line": 1,
+      "column": 1
+    },
+    {
+      "from": "src/scene/corridors.ts",
+      "specifier": "pixi.js",
+      "line": 1,
+      "column": 1
+    },
+    {
+      "from": "src/scene/corridors.ts",
+      "specifier": "./doors",
+      "line": 2,
+      "column": 1
+    },
+    {
+      "from": "src/scene/corridors.ts",
+      "specifier": "./elements",
+      "line": 3,
+      "column": 1
+    },
+    {
+      "from": "src/scene/corridors.ts",
+      "specifier": "./rooms",
+      "line": 4,
+      "column": 1
+    },
+    {
+      "from": "src/scene/corridors.ts",
+      "specifier": "./layout/types",
+      "line": 5,
+      "column": 1
+    },
+    {
+      "from": "src/scene/corridors.ts",
+      "specifier": "./styles",
+      "line": 6,
+      "column": 1
+    },
+    {
+      "from": "src/scene/culling.ts",
+      "specifier": "./layout/types",
+      "line": 1,
+      "column": 1
+    },
+    {
+      "from": "src/scene/culling.ts",
+      "specifier": "./camera",
+      "line": 2,
+      "column": 1
+    },
+    {
+      "from": "src/scene/doors.ts",
+      "specifier": "pixi.js",
+      "line": 1,
+      "column": 1
+    },
+    {
+      "from": "src/scene/doors.ts",
+      "specifier": "./elements",
+      "line": 2,
+      "column": 1
+    },
+    {
+      "from": "src/scene/doors.ts",
+      "specifier": "./rooms",
+      "line": 3,
+      "column": 1
+    },
+    {
+      "from": "src/scene/doors.ts",
+      "specifier": "./layout/types",
+      "line": 4,
+      "column": 1
+    },
+    {
+      "from": "src/scene/doors.ts",
+      "specifier": "./styles",
+      "line": 5,
+      "column": 1
+    },
+    {
+      "from": "src/scene/elements.ts",
+      "specifier": "pixi.js",
+      "line": 1,
+      "column": 1
+    },
+    {
+      "from": "src/scene/elements.ts",
+      "specifier": "./styles",
+      "line": 2,
+      "column": 1
+    },
+    {
+      "from": "src/scene/elements.ts",
+      "specifier": "./textures",
+      "line": 3,
+      "column": 1
+    },
+    {
+      "from": "src/scene/hitTest.ts",
+      "specifier": "./layout/types",
+      "line": 1,
+      "column": 1
+    },
+    {
+      "from": "src/scene/hitTest.ts",
+      "specifier": "./types",
+      "line": 2,
+      "column": 1
+    },
+    {
+      "from": "src/scene/layout/badges.ts",
+      "specifier": "./types",
+      "line": 1,
+      "column": 1
+    },
+    {
+      "from": "src/scene/layout/compute.ts",
+      "specifier": "./badges",
+      "line": 1,
+      "column": 1
+    },
+    {
+      "from": "src/scene/layout/compute.ts",
+      "specifier": "./doorsPlacement",
+      "line": 2,
+      "column": 1
+    },
+    {
+      "from": "src/scene/layout/compute.ts",
+      "specifier": "./types",
+      "line": 3,
+      "column": 1
+    },
+    {
+      "from": "src/scene/layout/dagre.ts",
+      "specifier": "@dagrejs/dagre",
+      "line": 1,
+      "column": 1
+    },
+    {
+      "from": "src/scene/layout/dagre.ts",
+      "specifier": "./compute",
+      "line": 2,
+      "column": 1
+    },
+    {
+      "from": "src/scene/layout/dagre.ts",
+      "specifier": "./types",
+      "line": 3,
+      "column": 1
+    },
+    {
+      "from": "src/scene/layout/doorsPlacement.ts",
+      "specifier": "./types",
+      "line": 1,
+      "column": 1
+    },
+    {
+      "from": "src/scene/layout/engine.ts",
+      "specifier": "./dagre",
+      "line": 1,
+      "column": 1
+    },
+    {
+      "from": "src/scene/layout/engine.ts",
+      "specifier": "./key",
+      "line": 2,
+      "column": 1
+    },
+    {
+      "from": "src/scene/layout/engine.ts",
+      "specifier": "./types",
+      "line": 3,
+      "column": 1
+    },
+    {
+      "from": "src/scene/layout/key.ts",
+      "specifier": "./types",
+      "line": 1,
+      "column": 1
+    },
+    {
+      "from": "src/scene/layout/types.ts",
+      "specifier": "../../contracts/types",
+      "line": 1,
+      "column": 1
+    },
+    {
+      "from": "src/scene/rooms.ts",
+      "specifier": "pixi.js",
+      "line": 1,
+      "column": 1
+    },
+    {
+      "from": "src/scene/rooms.ts",
+      "specifier": "./elements",
+      "line": 2,
+      "column": 1
+    },
+    {
+      "from": "src/scene/rooms.ts",
+      "specifier": "./layers",
+      "line": 3,
+      "column": 1
+    },
+    {
+      "from": "src/scene/rooms.ts",
+      "specifier": "./layout/types",
+      "line": 4,
+      "column": 1
+    },
+    {
+      "from": "src/scene/rooms.ts",
+      "specifier": "./stateMap",
+      "line": 5,
+      "column": 1
+    },
+    {
+      "from": "src/scene/rooms.ts",
+      "specifier": "./styles",
+      "line": 6,
+      "column": 1
+    },
+    {
+      "from": "src/scene/rooms.ts",
+      "specifier": "./textures",
+      "line": 7,
+      "column": 1
+    },
+    {
+      "from": "src/scene/stateMap.ts",
+      "specifier": "./layout/types",
+      "line": 1,
+      "column": 1
+    },
+    {
+      "from": "src/scene/stateMap.ts",
+      "specifier": "./styles",
+      "line": 2,
+      "column": 1
+    },
+    {
+      "from": "src/scene/stateMap.ts",
+      "specifier": "./types",
+      "line": 3,
+      "column": 1
+    },
+    {
+      "from": "src/scene/targets.ts",
+      "specifier": "../features/investigation/wings",
+      "line": 1,
+      "column": 1
+    },
+    {
+      "from": "src/scene/targets.ts",
+      "specifier": "./types",
+      "line": 2,
+      "column": 1
+    },
+    {
+      "from": "src/scene/targets.ts",
+      "specifier": "./layout/types",
+      "line": 3,
+      "column": 1
+    },
+    {
+      "from": "src/scene/types.ts",
+      "specifier": "../features/investigation/selection",
+      "line": 1,
+      "column": 1
+    },
+    {
+      "from": "src/scene/types.ts",
+      "specifier": "./layout/types",
+      "line": 2,
+      "column": 1
+    },
+    {
+      "from": "src/workers/analysis.worker.ts",
+      "specifier": "../analysis",
+      "line": 1,
+      "column": 1
+    },
+    {
+      "from": "src/workers/analysis.worker.ts",
+      "specifier": "../contracts/types",
+      "line": 2,
+      "column": 1
+    },
+    {
+      "from": "src/workers/analysis.worker.ts",
+      "specifier": "./client",
+      "line": 3,
+      "column": 1
+    },
+    {
+      "from": "src/workers/client.ts",
+      "specifier": "../contracts/types",
+      "line": 1,
+      "column": 1
+    },
+    {
+      "from": "src/workers/layout.worker.ts",
+      "specifier": "../features/investigation/layoutClient",
+      "line": 1,
+      "column": 1
+    },
+    {
+      "from": "src/workers/layout.worker.ts",
+      "specifier": "../scene/layout/engine",
+      "line": 2,
+      "column": 1
+    },
+    {
+      "from": "src/workers/layout.worker.ts",
+      "specifier": "../scene/layout/types",
+      "line": 3,
+      "column": 1
+    }
+  ]
+}

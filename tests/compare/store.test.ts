@@ -180,7 +180,7 @@ describe("busy guard and preservation (1.7, I11)", () => {
     const gate = new Promise<void>((resolve) => {
       release = resolve;
     });
-    const slow = async (id: "manor/before" | "manor/after" | "annex", base: string) => {
+    const slow = async (id: Parameters<typeof h.loadSample>[0], base: string) => {
       await gate;
       return h.loadSample(id, base);
     };

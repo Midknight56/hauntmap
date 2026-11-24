@@ -1,0 +1,5 @@
+import { orderTotal } from "./orders";
+
+export function charge(amount: number): number {
+  return amount > 0 ? amount : orderTotal(1);
+}

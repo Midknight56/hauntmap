@@ -40,6 +40,7 @@ export interface HostStore {
     openInvestigation(inv: Investigation, source: ReadonlyMap<string, string> | null, opts: { expandWing?: string; demo: boolean }): void;
     select(sel: HostSelection, opts: { from: "scene" | "dom" }): void;
     setStatus(message: string): void;
+    expandWing(wing: string): void;
     applyLayout(result: LayoutResult): void;
     replaceInvestigation(inv: Investigation, sourceText: ReadonlyMap<string, string> | null, opts: { keepLayout: true }): void;
     setLayoutRequestBuilder(builder: ((state: HostState) => LayoutRequest | null) | null): void;

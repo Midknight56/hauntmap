@@ -137,7 +137,7 @@ describe("the idle panel buttons for the newer snapshot (9.1)", () => {
     storeWith(h, fakeIntake(["local", "github"], () => ({ ok: false, reason: "cancelled" })));
     await mount(h);
     fireEvent.click(screen.getByRole("button", { name: "Compare revisions" }));
-    expect(labels()).toEqual(["Revised manor", "Local folder as the newer snapshot", "GitHub repository as the newer snapshot"]);
+    expect(labels()).toEqual(["Revised manor", "Review HauntMap's own change", "Local folder as the newer snapshot", "GitHub repository as the newer snapshot"]);
   });
 
   it("with only the local kind there is no GitHub button, and on another investigation Bundled manor pair comes first", async () => {
@@ -147,7 +147,7 @@ describe("the idle panel buttons for the newer snapshot (9.1)", () => {
     storeWith(h, fakeIntake(["local"], () => ({ ok: false, reason: "cancelled" })));
     await mount(h);
     fireEvent.click(screen.getByRole("button", { name: "Compare revisions" }));
-    expect(labels()).toEqual(["Bundled manor pair", "Local folder as the newer snapshot"]);
+    expect(labels()).toEqual(["Bundled manor pair", "Review HauntMap's own change", "Local folder as the newer snapshot"]);
   });
 
   it("without an intake service the panel keeps its one button and no word about folders or GitHub", async () => {
@@ -156,7 +156,7 @@ describe("the idle panel buttons for the newer snapshot (9.1)", () => {
     storeWith(h);
     await mount(h);
     fireEvent.click(screen.getByRole("button", { name: "Compare revisions" }));
-    expect(labels()).toEqual(["Revised manor"]);
+    expect(labels()).toEqual(["Revised manor", "Review HauntMap's own change"]);
     expect(within(panel()).queryByText(/folder|GitHub/i)).toBeNull();
   });
 

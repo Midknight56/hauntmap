@@ -72,7 +72,7 @@ const SLOT = ROOM_W + GAP;
 const compareText = (a: string, b: string): number => (a < b ? -1 : a > b ? 1 : 0);
 
 /** The wing of a module is its directory; a top-level file belongs to `(root)`. */
-function wingOf(moduleId: string): string {
+export function wingOf(moduleId: string): string {
   const slash = moduleId.lastIndexOf("/");
   return slash < 0 ? "(root)" : moduleId.slice(0, slash);
 }

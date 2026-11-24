@@ -119,11 +119,11 @@ test.describe("comparison panel, keyboard and failure journeys", () => {
     await expect(control).toHaveAttribute("aria-expanded", "true");
     const panel = page.getByRole("region", { name: "Compare revisions" });
     await expect(panel.getByText("Compare manor/before with a newer snapshot.", { exact: true })).toBeVisible();
-    await expect(panel.getByRole("button")).toHaveText(["Revised manor", LOCAL_AFTER, GITHUB_AFTER]);
+    await expect(panel.getByRole("button")).toHaveText(["Revised manor", "Review HauntMap's own change", LOCAL_AFTER, GITHUB_AFTER]);
     await openAnnex(page);
     await page.getByRole("button", { name: "Compare revisions" }).click();
     await expect(panel.getByText("Compare annex with a newer snapshot.", { exact: true })).toBeVisible();
-    await expect(panel.getByRole("button")).toHaveText(["Bundled manor pair", LOCAL_AFTER, GITHUB_AFTER]);
+    await expect(panel.getByRole("button")).toHaveText(["Bundled manor pair", "Review HauntMap's own change", LOCAL_AFTER, GITHUB_AFTER]);
     await expect(panel.getByText(PAIR_SENTENCE, { exact: true })).toBeVisible();
   });
 

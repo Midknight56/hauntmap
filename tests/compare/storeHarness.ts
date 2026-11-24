@@ -116,7 +116,7 @@ export function createFakeFetch(): FakeFetch {
   const impl = async (input: RequestInfo | URL): Promise<Response> => {
     const url = String(input);
     urls.push(url);
-    const match = /demo\/(manor\/before|manor\/after|annex)\/sources\.json$/.exec(url);
+    const match = /demo\/(manor\/before|manor\/after|annex|own\/before|own\/after)\/sources\.json$/.exec(url);
     if (match === null) return new Response("not found", { status: 404 });
     const id = match[1] as SampleId;
     const status = failures.get(id);

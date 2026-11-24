@@ -1,0 +1,5 @@
+import { notice } from "./notices";
+
+export function receipt(amount: number): string {
+  return notice(`receipt ${amount}`);
+}

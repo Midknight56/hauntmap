@@ -16,5 +16,6 @@ export function styleOf(state: CompareState): ComparisonStyle | null {
     closingRelationIds: [...state.closingRelationIds],
     earlierLabel: state.before.label,
     newerLabel: state.after.label,
+    ...(state.focus === undefined ? {} : { focusLoop: { modules: [...state.focus.modules], relationIds: [...state.focus.relationIds] } }),
   };
 }

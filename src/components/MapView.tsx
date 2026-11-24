@@ -106,7 +106,11 @@ const plateSize = (label: string): { w: number; h: number } => ({ w: label.lengt
 function firstFit(state: ViewState, viewport: { width: number; height: number }, wrapper: HTMLElement | null) {
   const layout = state.layout;
   if (layout === null) return null;
-  const loops = ambientLoops(state.investigation, state.preset);
+  return frameLoops(layout, ambientLoops(state.investigation, state.preset), viewport, wrapper);
+}
+
+/** The camera that frames these loops (every wing when none of their rooms is drawn) clear of the controls over the map. */
+function frameLoops(layout: NonNullable<ViewState["layout"]>, loops: readonly { modules: readonly string[]; relationIds: readonly string[] }[], viewport: { width: number; height: number }, wrapper: HTMLElement | null) {
   const plan = firstViewPlan(layout, loops, viewport.width);
   const obstacles = overlayRects(wrapper);
   if (!plan.compact) return frameRects(plan.rects, viewport, { padding: FRAME_PADDING, obstacles });
@@ -294,13 +298,26 @@ export function MapView({ store, createScene, forceFailure, comparison }: Props)
   // On a larger map the camera stays where it is (snapshot-comparison 6.1): the whole manor is already in view there.
   const framedComparison = useRef<string>("");
   useEffect(() => {
-    const style = comparisonValue as { removedRelationIds?: string[]; addedRelationIds?: string[] } | null | undefined;
+    const style = comparisonValue as { removedRelationIds?: string[]; addedRelationIds?: string[]; focusLoop?: { modules: string[]; relationIds: string[] } } | null | undefined;
     if (style === null || style === undefined) {
       framedComparison.current = "";
       return;
     }
     if (scene === null || state.layout === null || state.layoutStatus === "pending") return;
     const viewport = getViewportSize();
+    // The review of HauntMap's own change opens on the files of its first new loop, on a map of any width.
+    const focus = style.focusLoop;
+    if (focus !== undefined) {
+      const focusKey = `focus:${JSON.stringify(focus.modules)}`;
+      if (framedComparison.current === focusKey) return;
+      if (!state.layout.rooms.some((r) => focus.modules.includes(r.id))) return;
+      framedComparison.current = focusKey;
+      const wrapper = wrapperRef.current;
+      if (wrapper !== null) setViewportSize({ width: wrapper.clientWidth, height: wrapper.clientHeight });
+      const camera = frameLoops(state.layout, [focus], getViewportSize(), wrapper);
+      if (camera !== null) store.actions.setFirstViewCamera(camera);
+      return;
+    }
     if (viewport.width >= COMPACT_WIDTH) return;
     const ids = [...(style.removedRelationIds ?? []), ...(style.addedRelationIds ?? [])];
     const key = JSON.stringify(ids);

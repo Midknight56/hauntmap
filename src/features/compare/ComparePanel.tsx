@@ -3,11 +3,14 @@ import type { RelationRef } from "../../contracts/types";
 import type { HostState } from "./host";
 import { itemLabel } from "./labels";
 import { Notes } from "./Notes";
+import { RouteList } from "./RouteList";
 import { SelectedChange } from "./SelectedChange";
 import type { CompareState, CompareStore, Side } from "./store";
 
 export const NO_DIFFERENCES = "No differences: the snapshots have the same modules, relations and source hashes.";
 export const PAIR_NOTE = "Replaces the current investigation with manor/before and compares it with manor/after.";
+export const OWN_CHANGE_LABEL = "Review HauntMap's own change";
+export const OWN_CHANGE_NOTE = "Replaces the current investigation with own/before, the source of HauntMap at an earlier version, and compares it with own/after, the same source later. Both come with this page.";
 
 interface Props {
   cs: CompareStore;
@@ -39,22 +42,6 @@ function ChangeList({ title, items, onChoose }: { title: string; items: { id: st
           ))}
         </ul>
       )}
-    </>
-  );
-}
-
-/** The loops that closed or opened, each as its route of modules. Plain text: the removed and added relations above are the buttons. */
-function LoopList({ title, walks }: { title: string; walks: string[][] }): ReactElement | null {
-  if (walks.length === 0) return null;
-  const heading = `${title} (${walks.length})`;
-  return (
-    <>
-      <h3>{heading}</h3>
-      <ul aria-label={heading}>
-        {walks.map((walk) => (
-          <li key={walk.join("\u0000")}>{walk.join(" \u2192 ")}</li>
-        ))}
-      </ul>
     </>
   );
 }
@@ -139,8 +126,8 @@ export function ComparePanel({ cs, compare, host, onClose, onEnded }: Props): Re
         <ChangeList title="Changed modules" items={result.changedModules.map((id) => ({ id, kind: "module" as const, label: itemLabel(id, detail) }))} onChoose={choose} />
         <ChangeList title="Removed modules" items={result.removedModules.map((id) => ({ id, kind: "module" as const, label: id }))} onChoose={choose} />
         <ChangeList title="Added modules" items={result.addedModules.map((id) => ({ id, kind: "module" as const, label: id }))} onChoose={choose} />
-        <LoopList title="Closed loops" walks={detail.closedLoops} />
-        <LoopList title="Opened loops" walks={detail.openedLoops} />
+        <RouteList title="Closed loops" walks={detail.closedLoops} kind="removed" compare={compare} cs={cs} />
+        <RouteList title="Opened loops" walks={detail.openedLoops} kind="added" compare={compare} cs={cs} />
         <SelectedChange compare={compare} host={host} />
         <Notes result={result} detail={detail} />
         <button
@@ -157,9 +144,10 @@ export function ComparePanel({ cs, compare, host, onClose, onEnded }: Props): Re
   } else {
     const label = host.investigation?.sourceLabel ?? "";
     const isManor = label === "manor/before";
+    const isOwn = label === "own/before";
     // The revised manor is also offered as the newer side of any investigation of the visitor's own (bug 5 of the outside test), and the earlier
     // side stays that investigation. The annex is a sample of other code and is offered only the bundled pair.
-    const offersRevised = isManor || label !== "annex";
+    const offersRevised = isManor || (label !== "annex" && !isOwn);
     const startRevised = (): void => {
       if (busy) return;
       void cs.actions.compareWithSample();
@@ -167,6 +155,10 @@ export function ComparePanel({ cs, compare, host, onClose, onEnded }: Props): Re
     const startPair = (): void => {
       if (busy) return;
       void cs.actions.compareWithPair();
+    };
+    const startOwn = (): void => {
+      if (busy) return;
+      void cs.actions.compareOwnChange();
     };
     const startIntake = (kind: "local" | "github"): void => {
       if (busy) return;
@@ -180,12 +172,16 @@ export function ComparePanel({ cs, compare, host, onClose, onEnded }: Props): Re
             Revised manor
           </button>
         ) : null}
-        {isManor ? null : (
+        {isManor || isOwn ? null : (
           <button type="button" aria-disabled={busy} onClick={startPair}>
             Bundled manor pair
           </button>
         )}
-        {isManor ? null : <p>{PAIR_NOTE}</p>}
+        {isManor || isOwn ? null : <p>{PAIR_NOTE}</p>}
+        <button type="button" aria-disabled={busy} onClick={startOwn}>
+          {OWN_CHANGE_LABEL}
+        </button>
+        <p>{OWN_CHANGE_NOTE}</p>
         {(cs.intakeKinds ?? []).map((kind) => (
           <button key={kind} type="button" aria-disabled={busy} onClick={() => startIntake(kind)}>
             {kind === "local" ? "Local folder as the newer snapshot" : "GitHub repository as the newer snapshot"}

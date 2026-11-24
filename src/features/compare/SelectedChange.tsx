@@ -14,7 +14,7 @@ function occurrencesIn(snapshot: Snapshot, relationId: string): ImportRecord[] {
   return snapshot.investigation.imports.filter((r) => r.relationId === relationId).sort((a, b) => a.line - b.line || a.column - b.column);
 }
 
-function Excerpt({ snapshot, record }: { snapshot: Snapshot; record: ImportRecord }): ReactElement {
+export function Excerpt({ snapshot, record }: { snapshot: Snapshot; record: ImportRecord }): ReactElement {
   if (snapshot.sourceText === null) return <p>{NO_SOURCE_NOTE}</p>;
   const text = snapshot.sourceText.get(record.from);
   const lines = text === undefined ? [] : excerptLines(text, record.line);
