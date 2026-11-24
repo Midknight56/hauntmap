@@ -1532,10 +1532,10 @@ button.toolbar-main {
     display: none;
   }
 
+  /* The loops panel and the who imports panel stay: they exist only when the visitor asked for them, and their buttons must be on
+     the screen and reachable by Tab while a file is selected (bug 3 of the outside test). */
   .investigation[data-selection="on"] .comparison-dock,
-  .investigation[data-selection="on"] .loops-panel,
   .investigation[data-selection="on"] .dock-hint,
-  .investigation[data-selection="on"] .who-panel,
   .investigation[data-selection="on"] .legend {
     display: none;
   }

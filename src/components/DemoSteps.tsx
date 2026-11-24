@@ -1,5 +1,6 @@
 import { Fragment, useEffect, useId, useState, useSyncExternalStore, type ReactElement } from "react";
 import { CHECKOUT_ID, checkoutLoopIndex, firstCheckoutDoor, STEP_COPY, statusLabel, stepsSummary, syncStepCompletion, visibleSteps, withCompareStep } from "../features/demo/steps";
+import { getCompareStore } from "../features/compare/register";
 import { analysisApi } from "../features/investigation/analysisApi";
 import type { DemoStepId } from "../features/demo/types";
 import { callCompareHandoff, type HandoffLookup } from "../features/investigation/handoffs";
@@ -93,6 +94,10 @@ export function DemoSteps({ store, registry }: Props): ReactElement | null {
       syncStepCompletion(store);
       ask("next");
     } else if (id === "loop") {
+      // The loop of the tour is the manor's original one. While the newer snapshot of a comparison is shown it is gone
+      // (the revised manor has none), so the earlier snapshot is shown first.
+      const comparison = getCompareStore();
+      if (comparison !== null && comparison.getState().status === "active" && comparison.getState().shown === "after") comparison.actions.show("before");
       store.actions.openLoops({ focus: false });
       const panel = store.getState().panel;
       const index = panel.kind === "loops" && panel.report !== null ? checkoutLoopIndex(panel.report.components) : null;

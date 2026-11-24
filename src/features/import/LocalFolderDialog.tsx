@@ -27,6 +27,8 @@ import {
   saveFailed,
   savedInvalid,
   savedItem,
+  savedTwin,
+  savedWhen,
   savedListTitle,
   savedMessage,
   excludedDirsLine,
@@ -51,7 +53,7 @@ import {
 } from "./messages";
 import type { ReadResult } from "./readFiles";
 import { capMessage, classify, formatSize, reasonWords, stripRoot, type Candidate, type Review } from "./review";
-import { recordSize } from "./saved";
+import { recordKey, recordSize } from "./saved";
 import type { IntakePurpose, IntakeResult, IntakeService, SavedRecord } from "./types";
 
 // The screens of the local route: choose, review, reading, analyzing and result.
@@ -135,7 +137,7 @@ export function LocalFolderDialog({ service, purpose }: { service: IntakeService
   const openButtons = useRef(new Map<string, HTMLButtonElement>());
   const closeButton = useRef<HTMLButtonElement>(null);
   const graphInput = useRef<HTMLInputElement>(null);
-  /** The label whose Open button takes focus once the list has re-rendered, or "" for Close. */
+  /** The key of the save whose Open button takes focus once the list has re-rendered, or "" for Close. */
   const focusAfterList = useRef<string | null>(null);
 
   const refreshSaved = async (): Promise<void> => {
@@ -278,13 +280,14 @@ export function LocalFolderDialog({ service, purpose }: { service: IntakeService
     finish(investigation, null, imported(label, investigation.modules.length, relations));
   };
 
-  const removeRecord = async (label: string): Promise<boolean> => {
+  const removeRecord = async (target: SavedRecord): Promise<boolean> => {
     if (deps.saved === null) return false;
-    const index = saved.records.findIndex((record) => record.label === label);
+    const key = recordKey(target);
+    const index = saved.records.findIndex((record) => recordKey(record) === key);
     const next = saved.records[index + 1] ?? saved.records[index - 1] ?? null;
-    focusAfterList.current = next === null ? "" : next.label;
+    focusAfterList.current = next === null ? "" : recordKey(next);
     try {
-      await deps.saved.delete(label);
+      await deps.saved.delete(key);
     } catch {
       focusAfterList.current = null;
       return false;
@@ -296,15 +299,15 @@ export function LocalFolderDialog({ service, purpose }: { service: IntakeService
   const openRecord = async (record: SavedRecord): Promise<void> => {
     const checked = deps.validate(record.investigation);
     if (!checked.ok) {
-      if (await removeRecord(record.label)) deps.store.actions.setStatus(savedInvalid(record.label, checked.errors[0] ?? "unknown error"));
+      if (await removeRecord(record)) deps.store.actions.setStatus(savedInvalid(record.label, checked.errors[0] ?? "unknown error"));
       return;
     }
     const source = record.sourceText === null ? null : new Map(Object.entries(record.sourceText));
     finish(record.investigation, source, opened(record.label));
   };
 
-  const forget = async (label: string): Promise<void> => {
-    if (await removeRecord(label)) deps.store.actions.setStatus(forgot(label));
+  const forget = async (record: SavedRecord): Promise<void> => {
+    if (await removeRecord(record)) deps.store.actions.setStatus(forgot(record.label));
   };
 
   const save = async (screen: Extract<Screen, { name: "result" }>): Promise<void> => {
@@ -381,26 +384,34 @@ export function LocalFolderDialog({ service, purpose }: { service: IntakeService
               {savedListTitle(saved.records.length)}
             </h3>
             <ul aria-labelledby={savedHeadingId} className="intake-saved">
-              {saved.records.map((record) => (
-                <li key={record.label}>
-                  <span className="intake-mono">{savedItem(record.label, record.investigation.modules?.length ?? 0, record.savedAt.slice(0, 10), record.sourceText !== null)}</span>
-                  <span className="intake-actions">
-                    <button
-                      type="button"
-                      ref={(el) => {
-                        if (el === null) openButtons.current.delete(record.label);
-                        else openButtons.current.set(record.label, el);
-                      }}
-                      onClick={() => void openRecord(record)}
-                    >
-                      {openSaved(record.label)}
-                    </button>
-                    <button type="button" onClick={() => void forget(record.label)}>
-                      {forgetSaved(record.label)}
-                    </button>
-                  </span>
-                </li>
-              ))}
+              {saved.records.map((record) => {
+                const key = recordKey(record);
+                const modules = record.investigation.modules?.length ?? 0;
+                const included = record.sourceText !== null;
+                // Two saves with one label are told apart by their time as well as their date, in the text and in the button names.
+                const twin = saved.records.some((other) => other !== record && other.label === record.label);
+                const when = twin ? savedWhen(record.savedAt) : record.savedAt.slice(0, 10);
+                return (
+                  <li key={key}>
+                    <span className="intake-mono">{savedItem(record.label, modules, when, included)}</span>
+                    <span className="intake-actions">
+                      <button
+                        type="button"
+                        ref={(el) => {
+                          if (el === null) openButtons.current.delete(key);
+                          else openButtons.current.set(key, el);
+                        }}
+                        onClick={() => void openRecord(record)}
+                      >
+                        {openSaved(record.label) + (twin ? savedTwin(modules, when, included) : "")}
+                      </button>
+                      <button type="button" onClick={() => void forget(record)}>
+                        {forgetSaved(record.label) + (twin ? savedTwin(modules, when, included) : "")}
+                      </button>
+                    </span>
+                  </li>
+                );
+              })}
             </ul>
           </section>
         ) : null}

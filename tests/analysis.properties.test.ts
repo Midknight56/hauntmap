@@ -174,24 +174,46 @@ describe("analysis properties", () => {
     );
   });
 
-  it("P5 components do not overlap and every member reaches every other member", async () => {
+  // Changed with bug 4 of the outside test: a loop is a distinct route (a simple cycle), not one entry for each group of mutually reachable modules.
+  it("P5 every loop is a distinct closed route over real relations, and no route is missing", async () => {
     await fc.assert(
       fc.asyncProperty(projectArb, async (project) => {
         const investigation = await investigate(filesOf(project));
         for (const preset of PRESETS) {
-          const components = findCycles(investigation, preset).components;
-          const seen = new Set<string>();
-          for (const component of components) {
-            for (const member of component.members) {
-              if (seen.has(member)) return false;
-              seen.add(member);
+          const report = findCycles(investigation, preset);
+          const relations = presetRelations(investigation, preset).filter((r) => r.to !== null);
+          const byId = new Map(relations.map((r) => [r.relationId, r] as const));
+          const walks = new Set<string>();
+          for (const component of report.components) {
+            const { modules, relationIds } = component.witness;
+            if (modules.length === 0 || relationIds.length !== modules.length || new Set(modules).size !== modules.length) return false;
+            if (modules[0] !== [...modules].sort()[0]) return false;
+            if (JSON.stringify(component.members) !== JSON.stringify([...modules].sort())) return false;
+            for (let i = 0; i < modules.length; i++) {
+              const relation = byId.get(relationIds[i] as string);
+              if (relation === undefined || relation.from !== modules[i] || relation.to !== modules[(i + 1) % modules.length]) return false;
+            }
+            const key = JSON.stringify(modules);
+            if (walks.has(key)) return false;
+            walks.add(key);
+            for (const member of modules) {
               const reached = new Set(trace(investigation, member, "imports", preset).visited);
-              if (!component.members.every((other) => reached.has(other))) return false;
+              if (!modules.every((other) => reached.has(other))) return false;
             }
           }
-          // A module outside every component that imports itself would be a missed self-loop.
-          const selfLoops = presetRelations(investigation, preset).filter((r) => r.from === r.to);
-          if (!selfLoops.every((r) => seen.has(r.from))) return false;
+          // Brute force over the module pairs: every simple cycle, once, from its smallest module.
+          const edges = new Map<string, Set<string>>();
+          for (const r of relations) edges.set(r.from, (edges.get(r.from) ?? new Set<string>()).add(r.to as string));
+          const all = new Set<string>();
+          const walk = (start: string, path: string[]): void => {
+            for (const to of [...(edges.get(path[path.length - 1] as string) ?? [])].sort()) {
+              if (to === start) all.add(JSON.stringify(path));
+              else if (to > start && !path.includes(to)) walk(start, [...path, to]);
+            }
+          };
+          for (const start of [...edges.keys()].sort()) walk(start, [start]);
+          if (report.omitted !== undefined) return false;
+          if (JSON.stringify([...walks].sort()) !== JSON.stringify([...all].sort())) return false;
         }
         return true;
       }),

@@ -123,33 +123,43 @@ describe("findCycles", () => {
     expect(findCycles(investigation, "static-value").components).toEqual([]);
   });
 
-  it("starts the witness at the smallest member and takes the smallest next member first", async () => {
+  // Changed with bug 4 of the outside test: a loop is a distinct route, so a group with two routes lists both, shortest first, each starting at its smallest module.
+  it("lists each route of a group, starting at its smallest member, shortest first and then by module names", async () => {
     const investigation = await inline({
       "a.ts": 'import "./c";\nimport "./b";\n',
       "b.ts": 'import "./a";\n',
       "c.ts": 'import "./a";\n',
     });
-    const [component] = findCycles(investigation, "static-value").components;
-    expect(component?.members).toEqual(["a.ts", "b.ts", "c.ts"]);
-    expect(component?.witness.modules).toEqual(["a.ts", "b.ts"]);
-    expect(component?.witness.relationIds).toEqual([
+    const components = findCycles(investigation, "static-value").components;
+    expect(components.map((c) => c.members)).toEqual([
+      ["a.ts", "b.ts"],
+      ["a.ts", "c.ts"],
+    ]);
+    expect(components.map((c) => c.witness.modules)).toEqual([
+      ["a.ts", "b.ts"],
+      ["a.ts", "c.ts"],
+    ]);
+    expect(components[0]?.witness.relationIds).toEqual([
       JSON.stringify(["a.ts", ["local", "b.ts"], "import", "value"]),
       JSON.stringify(["b.ts", ["local", "a.ts"], "import", "value"]),
     ]);
   });
 
-  it("leaves a dead end branch out of the witness", async () => {
-    // a to b; b to c and e; c back to b only; e back to a. The walk visits c, backs out, then takes e.
+  it("leaves a dead end branch out of a route and lists the two routes of the group", async () => {
+    // a to b; b to c and e; c back to b only; e back to a. The routes are b, c and a, b, e.
     const investigation = await inline({
       "a.ts": 'import "./b";\n',
       "b.ts": 'import "./c";\nimport "./e";\n',
       "c.ts": 'import "./b";\n',
       "e.ts": 'import "./a";\n',
     });
-    const [component] = findCycles(investigation, "static-value").components;
-    expect(component?.members).toEqual(["a.ts", "b.ts", "c.ts", "e.ts"]);
-    expect(component?.witness.modules).toEqual(["a.ts", "b.ts", "e.ts"]);
-    expect(component?.witness.relationIds).toHaveLength(3);
+    const components = findCycles(investigation, "static-value").components;
+    expect(components.map((c) => c.witness.modules)).toEqual([
+      ["b.ts", "c.ts"],
+      ["a.ts", "b.ts", "e.ts"],
+    ]);
+    expect(components[1]?.members).toEqual(["a.ts", "b.ts", "e.ts"]);
+    expect(components[1]?.witness.relationIds).toHaveLength(3);
   });
 
   it("reports components that share no module, ordered by their smallest member", async () => {

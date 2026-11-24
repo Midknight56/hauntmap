@@ -178,7 +178,8 @@ export function createCompareStore(deps: CompareDeps): CompareStore {
     const previous: CompareStatus = state.status === "active" ? "active" : "idle";
     const hostState = host.getState();
     let before: Snapshot;
-    if (previous === "active" && state.before !== null) before = state.before;
+    // While a comparison is active, the earlier side of the next one is the snapshot on screen.
+    if (previous === "active" && state.before !== null && state.after !== null) before = state.shown === "after" ? state.after : state.before;
     else {
       const inv = explicitBefore ?? hostState.investigation;
       if (inv === null) fail(`The snapshots cannot be compared: there is no open investigation. ${tail}`, previous);

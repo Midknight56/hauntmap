@@ -45,9 +45,10 @@ export interface SavedRecord {
 export interface SavedStore {
   /** Newest `savedAt` first. Rejects with the error name when the database cannot be opened. */
   list(): Promise<SavedRecord[]>;
-  /** Replaces a record with the same label. */
+  /** Stores a record under `recordKey(record)`; it replaces the earlier save of the same investigation and no other. */
   put(record: SavedRecord): Promise<void>;
-  delete(label: string): Promise<void>;
+  /** Removes the one record with this `recordKey`. */
+  delete(key: string): Promise<void>;
 }
 
 export interface IntakeDeps {

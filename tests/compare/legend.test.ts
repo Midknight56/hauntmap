@@ -106,6 +106,8 @@ describe("item labels (7.2)", () => {
       optionsDiffer: [],
       parseFailed: [],
       identical: false,
+      closedLoops: [],
+      openedLoops: [],
     };
     expect(itemLabel("src/a.ts", detail)).toBe("src/a.ts \u00b7 import statements 2 \u2192 1");
     expect(itemLabel("src/r.ts", detail)).toBe("src/r.ts \u00b7 import statements 4 \u2192 4 \u00b7 1 relations removed, 1 added");

@@ -486,15 +486,17 @@ describe("restart, replacement and memory (6.7, 6.8, 1.8)", () => {
     expect([s.status, s.before, s.after, s.result, s.detail, s.union]).toEqual(["idle", null, null, null, null, null]);
   });
 
-  it("6.8 a second handoff keeps the earlier snapshot, replaces the newer one and keeps every earlier room's box", async () => {
+  it("6.8 a second handoff takes the snapshot on screen as the earlier one, replaces the newer one and keeps every earlier room's box", async () => {
     const h = createHarness();
     const before = await openManorBefore(h);
     const cs = compareStoreFor(h);
     await cs.actions.compareWithSample();
+    // Changed with bug 1 of the outside test: while Newer is shown, the earlier side of the next comparison is the revised manor on screen.
+    const shownEarlier = cs.getState().after?.investigation as Investigation;
     const rooms = new Map(h.store.getState().layout?.rooms.map((r) => [r.id, [r.x, r.y, r.w, r.h]]));
     const live: Investigation = { ...before, sourceLabel: "live:haunts/manor", modules: [...before.modules, { id: "src/orders/extra.ts", sourceHash: "f".repeat(64), language: "ts", parseStatus: "ok" }] };
     await cs.actions.compareWith({ kind: "investigation", snapshot: { label: live.sourceLabel, investigation: live, sourceText: null } }, h.store.getState().layout?.layoutKey ?? null);
-    expect(cs.getState().before?.investigation).toBe(before);
+    expect(cs.getState().before?.investigation).toBe(shownEarlier);
     expect(cs.getState().after?.label).toBe("live:haunts/manor");
     expect(cs.getState().layoutPath).toBe("extended");
     const now = h.store.getState().layout;
@@ -502,7 +504,9 @@ describe("restart, replacement and memory (6.7, 6.8, 1.8)", () => {
       if (rooms.has(id)) expect([now?.rooms.find((r) => r.id === id)].map((r) => r && [r.x, r.y, r.w, r.h])[0]).toEqual(rooms.get(id));
     }
     expect(now?.rooms.some((r) => r.id === "src/orders/extra.ts")).toBe(true);
-    expect(cs.getState().result?.removedRelations).toEqual([]);
+    // The live stand-in is built from manor/before, so against the revised manor it undoes the one swapped import.
+    expect(cs.getState().result?.removedRelations.map((r) => r.relationId)).toEqual([RECEIPT_SUMMARY]);
+    expect(cs.getState().result?.addedRelations.map((r) => r.relationId)).toEqual([RECEIPT_CHECKOUT]);
     expect(cs.getState().result?.addedModules).toEqual(["src/orders/extra.ts"]);
   });
 

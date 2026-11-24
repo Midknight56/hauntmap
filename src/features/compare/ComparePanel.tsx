@@ -43,6 +43,22 @@ function ChangeList({ title, items, onChoose }: { title: string; items: { id: st
   );
 }
 
+/** The loops that closed or opened, each as its route of modules. Plain text: the removed and added relations above are the buttons. */
+function LoopList({ title, walks }: { title: string; walks: string[][] }): ReactElement | null {
+  if (walks.length === 0) return null;
+  const heading = `${title} (${walks.length})`;
+  return (
+    <>
+      <h3>{heading}</h3>
+      <ul aria-label={heading}>
+        {walks.map((walk) => (
+          <li key={walk.join("\u0000")}>{walk.join(" \u2192 ")}</li>
+        ))}
+      </ul>
+    </>
+  );
+}
+
 function ShowGroup({ cs, compare }: { cs: CompareStore; compare: CompareState }): ReactElement {
   const labelId = useId();
   const name = useId();
@@ -123,6 +139,8 @@ export function ComparePanel({ cs, compare, host, onClose, onEnded }: Props): Re
         <ChangeList title="Changed modules" items={result.changedModules.map((id) => ({ id, kind: "module" as const, label: itemLabel(id, detail) }))} onChoose={choose} />
         <ChangeList title="Removed modules" items={result.removedModules.map((id) => ({ id, kind: "module" as const, label: id }))} onChoose={choose} />
         <ChangeList title="Added modules" items={result.addedModules.map((id) => ({ id, kind: "module" as const, label: id }))} onChoose={choose} />
+        <LoopList title="Closed loops" walks={detail.closedLoops} />
+        <LoopList title="Opened loops" walks={detail.openedLoops} />
         <SelectedChange compare={compare} host={host} />
         <Notes result={result} detail={detail} />
         <button
@@ -139,9 +157,16 @@ export function ComparePanel({ cs, compare, host, onClose, onEnded }: Props): Re
   } else {
     const label = host.investigation?.sourceLabel ?? "";
     const isManor = label === "manor/before";
-    const start = (): void => {
+    // The revised manor is also offered as the newer side of any investigation of the visitor's own (bug 5 of the outside test), and the earlier
+    // side stays that investigation. The annex is a sample of other code and is offered only the bundled pair.
+    const offersRevised = isManor || label !== "annex";
+    const startRevised = (): void => {
       if (busy) return;
-      void (isManor ? cs.actions.compareWithSample() : cs.actions.compareWithPair());
+      void cs.actions.compareWithSample();
+    };
+    const startPair = (): void => {
+      if (busy) return;
+      void cs.actions.compareWithPair();
     };
     const startIntake = (kind: "local" | "github"): void => {
       if (busy) return;
@@ -150,9 +175,16 @@ export function ComparePanel({ cs, compare, host, onClose, onEnded }: Props): Re
     body = (
       <>
         <p>{`Compare ${label} with a newer snapshot.`}</p>
-        <button type="button" aria-disabled={busy} onClick={start}>
-          {isManor ? "Revised manor" : "Bundled manor pair"}
-        </button>
+        {offersRevised ? (
+          <button type="button" aria-disabled={busy} onClick={startRevised}>
+            Revised manor
+          </button>
+        ) : null}
+        {isManor ? null : (
+          <button type="button" aria-disabled={busy} onClick={startPair}>
+            Bundled manor pair
+          </button>
+        )}
         {isManor ? null : <p>{PAIR_NOTE}</p>}
         {(cs.intakeKinds ?? []).map((kind) => (
           <button key={kind} type="button" aria-disabled={busy} onClick={() => startIntake(kind)}>

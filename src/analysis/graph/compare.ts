@@ -1,5 +1,5 @@
-import type { AnalysisOptions, ComparisonResult, ImportRecord, Investigation, ModuleRecord, RelationRef } from "../../contracts/types";
-import { findCycles } from "./cycles";
+import type { AnalysisOptions, ComparisonResult, CycleReport, ImportRecord, Investigation, ModuleRecord, RelationRef } from "../../contracts/types";
+import { findCycles, loopCount } from "./cycles";
 
 // Structural comparison of two investigations: modules by ID, relations by relation ID, files by
 // source hash. Pure: no I/O, no hashing, no source text. Matching never reads a label, an occurrence
@@ -19,6 +19,10 @@ export interface ComparisonDetail {
   parseFailed: { id: string; side: "before" | "after" }[];
   /** The five lists of the result are empty. */
   identical: boolean;
+  /** Loops listed in the earlier snapshot and not in the newer one, each as its walk, closed at the first module. Sorted. */
+  closedLoops: string[][];
+  /** Loops listed in the newer snapshot and not in the earlier one. Sorted. */
+  openedLoops: string[][];
 }
 
 export type CompareError = { code: "incompatible-schema" | "incompatible-resolver"; message: string };
@@ -83,6 +87,17 @@ function countByFrom(inv: Investigation): Map<string, number> {
   return counts;
 }
 
+/** A loop is the same loop on both sides when it walks the same modules; the walk starts at its smallest module. */
+function loopChanges(before: CycleReport, after: CycleReport): { closedLoops: string[][]; openedLoops: string[][] } {
+  const key = (modules: string[]): string => JSON.stringify(modules);
+  const walks = (report: CycleReport): Map<string, string[]> => new Map(report.components.map((c) => [key(c.witness.modules), [...c.witness.modules, c.witness.modules[0] as string]] as const));
+  const was = walks(before);
+  const now = walks(after);
+  const only = (from: Map<string, string[]>, other: Map<string, string[]>): string[][] =>
+    [...from].filter(([id]) => !other.has(id)).map(([, walk]) => walk).sort((a, b) => a.length - b.length || codeUnitCompare(JSON.stringify(a), JSON.stringify(b)));
+  return { closedLoops: only(was, now), openedLoops: only(now, was) };
+}
+
 function validate(before: Investigation, after: Investigation): CompareError | null {
   for (const inv of [before, after]) {
     if (inv.schemaVersion !== 1) return { code: "incompatible-schema", message: `schema version ${String(inv.schemaVersion)} is not 1` };
@@ -111,6 +126,8 @@ export function compareInvestigations(before: Investigation, after: Investigatio
   const addedRelations = onlyIn(afterIndex, beforeIndex);
   const removedRelations = onlyIn(beforeIndex, afterIndex);
 
+  const beforeLoops = findCycles(before, "static-value");
+  const afterLoops = findCycles(after, "static-value");
   const result: ComparisonResult = {
     schemaVersion: 1,
     preset: "static-value",
@@ -121,8 +138,8 @@ export function compareInvestigations(before: Investigation, after: Investigatio
     changedModules,
     addedRelations,
     removedRelations,
-    cyclicComponentsBefore: findCycles(before, "static-value").components.length,
-    cyclicComponentsAfter: findCycles(after, "static-value").components.length,
+    cyclicComponentsBefore: loopCount(beforeLoops),
+    cyclicComponentsAfter: loopCount(afterLoops),
   };
 
   const beforeCounts = countByFrom(before);
@@ -155,6 +172,7 @@ export function compareInvestigations(before: Investigation, after: Investigatio
     relationChangesByModule,
     optionsDiffer: OPTION_KEYS.filter((key) => JSON.stringify(before.options[key]) !== JSON.stringify(after.options[key])),
     parseFailed,
+    ...loopChanges(beforeLoops, afterLoops),
     identical: [addedModules, removedModules, changedModules, addedRelations, removedRelations].every((list) => list.length === 0),
   };
   return { ok: true, result, detail };

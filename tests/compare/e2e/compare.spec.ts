@@ -458,6 +458,8 @@ test.describe("comparison scene journeys", () => {
     await compareAction(page, "compareWithSample");
     await waitForStatus(page, READY_MANOR_PAIR);
     const live = await liveFromNewer(page, "live:haunts/manor");
+    // While a comparison is active, the earlier side of the next one is the snapshot on screen (store.ts run()). Show Earlier so manor/before stays that side.
+    await compareAction(page, "show", "before");
     expect(await hookCompareWith(page, live)).toBeNull();
     const view = await compareView(page);
     expect(view.status).toBe("active");

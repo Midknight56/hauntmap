@@ -91,14 +91,28 @@ export interface TraceResult {
   distance: Record<string, number>;
 }
 
+/** One loop: a distinct route that visits no module twice. `members` are the modules of the route, sorted; `witness` is the walk. */
 export interface CyclicComponent {
   members: string[];
   witness: { modules: string[]; relationIds: string[] };
 }
 
+/** The loops of one group of mutually reachable modules that the list leaves out because it holds at most 50 for each group. */
+export interface OmittedLoops {
+  /** The sorted modules of the group. */
+  members: string[];
+  /** How many loops of the group are counted and not listed. */
+  count: number;
+  /** True when the search of the group stopped at its limit, so that `count` is a lower bound and more may exist. */
+  atLeast: boolean;
+}
+
 export interface CycleReport {
   preset: Preset;
+  /** Every loop listed: each group of mutually reachable modules in order of its smallest module, its loops shortest first. */
   components: CyclicComponent[];
+  /** Present only when a group has loops that are not listed. */
+  omitted?: OmittedLoops[];
 }
 
 export interface RelationRef {
