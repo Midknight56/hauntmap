@@ -1,0 +1,5 @@
+import { receipt } from "./receipts";
+
+export function notice(text: string): string {
+  return text.length > 0 ? text : receipt(0);
+}

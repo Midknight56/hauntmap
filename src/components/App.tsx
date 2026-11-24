@@ -219,6 +219,7 @@ export function App({ services }: { services: AppServices }) {
       {state.screen === "landing" ? (
         <Landing
           onSample={onSample}
+          {...(services.compareStore === undefined ? {} : { onReview: () => void services.compareStore?.actions.compareOwnChange() })}
           intakeKinds={services.intake?.kinds ?? []}
           onIntake={(kind) => {
             void services.intake?.open({ purpose: "open", kind });

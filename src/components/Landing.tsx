@@ -12,7 +12,10 @@ export const LANDING_ABOUT = {
   annex: "A second sample with three separate loops and two imports HauntMap cannot follow. No tour.",
   local: "Choose a project folder on this computer. Its files are read in this browser and are not uploaded.",
   github: "Enter the address of a public GitHub repository. Its name and file paths are sent to the jsDelivr CDN.",
+  review: "HauntMap's own code at two saved versions. Two import loops appear between them. The files come with this page, so nothing is fetched from elsewhere.",
 } as const;
+
+export const LANDING_REVIEW = "Review HauntMap's own change";
 
 /**
  * The moon, the fog and the bats behind the title (halloween detail pass): all drawing, no text. The moon stands behind the wings (it is
@@ -144,10 +147,13 @@ function LivingManor() {
 
 export function Landing({
   onSample,
+  onReview,
   intakeKinds = [],
   onIntake,
 }: {
   onSample(id: LandingSample): void;
+  /** Opens the review of HauntMap's own change in one click. Absent: no such button is shown. */
+  onReview?(): void;
   /** The intake routes that are wired. Empty or absent: only the two sample buttons are shown. */
   intakeKinds?: readonly IntakeKind[];
   onIntake?(kind: IntakeKind): void;
@@ -171,6 +177,14 @@ export function Landing({
           </button>
           <p id="landing-about-annex">{LANDING_ABOUT.annex}</p>
         </div>
+        {onReview === undefined ? null : (
+          <div className="landing-choice">
+            <button type="button" aria-describedby="landing-about-review" onClick={() => onReview()}>
+              {LANDING_REVIEW}
+            </button>
+            <p id="landing-about-review">{LANDING_ABOUT.review}</p>
+          </div>
+        )}
         {intakeKinds.includes("local") ? (
           <div className="landing-choice">
             <button type="button" aria-describedby="landing-about-local" onClick={() => onIntake?.("local")}>

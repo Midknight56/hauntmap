@@ -13,7 +13,7 @@ export interface Snapshot {
 export type AfterSource = { kind: "sample"; id: "manor/after" } | { kind: "investigation"; snapshot: Snapshot };
 
 export type SampleLoader = (
-  id: "manor/before" | "manor/after",
+  id: "manor/before" | "manor/after" | "own/before" | "own/after",
   base: string,
 ) => Promise<{ ok: true; sourceSet: SourceSet } | { ok: false; message: string }>;
 

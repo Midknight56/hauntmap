@@ -66,3 +66,34 @@ describe("landing (1.1, 1.2)", () => {
     expect(onSample.mock.calls).toEqual([["manor/before"], ["annex"]]);
   });
 });
+describe("the review of HauntMap's own change on the landing page", () => {
+  const LABEL = "Review HauntMap's own change";
+
+  it("shows no such button when no handler is given", () => {
+    render(<Landing onSample={() => undefined} />);
+    expect(screen.queryByRole("button", { name: LABEL })).toBeNull();
+  });
+
+  it("puts the button after Explore the annex and before the intake buttons, and calls the handler once, without opening a sample", () => {
+    const onReview = vi.fn();
+    const onSample = vi.fn();
+    const { container } = render(<Landing onSample={onSample} onReview={onReview} intakeKinds={["local", "github"]} onIntake={() => undefined} />);
+    const buttons = Array.from(container.querySelectorAll(".landing-actions button"));
+    expect(buttons.map((b) => b.textContent)).toEqual(["Explore the manor", "Explore the annex", LABEL, "Analyze a local folder", "Load a GitHub repository"]);
+    expect(buttons.map((b) => b.classList.contains("primary"))).toEqual([true, false, false, false, false]);
+    fireEvent.click(screen.getByRole("button", { name: LABEL }));
+    expect(onReview).toHaveBeenCalledTimes(1);
+    expect(onSample).not.toHaveBeenCalled();
+  });
+
+  it("describes the button in plain words under it, with no dash between words and none of the avoided words", () => {
+    render(<Landing onSample={() => undefined} onReview={() => undefined} />);
+    const button = screen.getByRole("button", { name: LABEL });
+    const about = document.getElementById(button.getAttribute("aria-describedby") ?? "");
+    expect(about?.textContent?.length ?? 0).toBeGreaterThan(20);
+    for (const text of [LABEL, about?.textContent ?? ""]) {
+      expect(text).not.toMatch(/\bsample|simulated|synthetic|sandbox/i);
+      expect(text).not.toMatch(/\s[-\u2013\u2014]\s|\w[\u2013\u2014]\w/);
+    }
+  });
+});

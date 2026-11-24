@@ -1,6 +1,7 @@
 import { DEFAULT_ANALYSIS_OPTIONS } from "../../contracts/options";
 import type { ComparisonResult, Investigation } from "../../contracts/types";
 import { compareInvestigations, type ComparisonDetail } from "../../analysis/graph/compare";
+import { presetRelations } from "../../analysis/graph/presets";
 import type { LayoutResult } from "../../scene/layout/types";
 import type { AnalysisClient } from "../../workers/client";
 import type { HostIntake, HostIntakeKind, HostState, HostStore } from "./host";
@@ -11,6 +12,7 @@ import {
   extendLayout,
   unionLayoutKey,
   unionRequestBuilder,
+  wingOf,
   type DoorPlacement,
   type PresetQuery,
   type UnionGraph,
@@ -43,6 +45,8 @@ export interface CompareState {
   selected: { kind: "relation" | "module"; id: string } | null;
   /** The last failure message, also written to the status region. */
   error: string | null;
+  /** The first loop that opened, when the comparison was started as the review of HauntMap's own change: the first view frames its rooms. */
+  focus?: { modules: string[]; relationIds: string[] };
 }
 
 export interface CompareStore {
@@ -55,6 +59,8 @@ export interface CompareStore {
     closePanel(): void;
     compareWithSample(): Promise<void>;
     compareWithPair(): Promise<void>;
+    /** The review of HauntMap's own change: opens `own/before` and compares it with `own/after`, from any screen. Never rejects. */
+    compareOwnChange(): Promise<void>;
     /** Opens the intake dialog in `after` mode and compares the open investigation with its result. Never rejects (gate I4). */
     compareWithIntake(kind: HostIntakeKind): Promise<void>;
     /** Rejects with the shown message when the comparison cannot be made. `before` defaults to the open investigation. */
@@ -309,6 +315,65 @@ export function createCompareStore(deps: CompareDeps): CompareStore {
     await run({ kind: "sample", id: "manor/after" }, host.getState().layout?.layoutKey ?? null, undefined, "manor/before stays open.");
   }
 
+  /** The first loop of the newer side that the earlier side does not have: its rooms in route order and the relations between them. */
+  function firstOpenedLoop(newer: Investigation, walk: readonly string[] | undefined): CompareState["focus"] {
+    if (walk === undefined || walk.length < 2) return undefined;
+    const relations = presetRelations(newer, "static-value");
+    const relationIds: string[] = [];
+    for (let i = 0; i + 1 < walk.length; i++) {
+      const record = relations.find((r) => r.from === walk[i] && r.to === walk[i + 1]);
+      if (record === undefined) return undefined;
+      relationIds.push(record.relationId);
+    }
+    return { modules: walk.slice(0, -1), relationIds };
+  }
+
+  async function ownChange(): Promise<void> {
+    const mine = generation;
+    const previous = state.status;
+    const restore = (message: string, error?: unknown): void => {
+      set({ status: previous === "active" ? "active" : "idle", error: message });
+      host.actions.setStatus(message);
+      logFailure(error ?? new CompareFailure("comparison failed"));
+    };
+    set({ status: "acquiring", error: null });
+    host.actions.setStatus("Comparing own/before with own/after\u2026");
+    const earlier = await deps.loadSample("own/before", deps.base);
+    const newer = earlier.ok ? await deps.loadSample("own/after", deps.base) : earlier;
+    if (mine !== generation) return;
+    if (!earlier.ok) return restore(earlier.message);
+    if (!newer.ok) return restore(newer.message);
+    const investigations: Investigation[] = [];
+    try {
+      for (const loaded of [earlier, newer]) {
+        investigations.push(await deps.analysisClient.analyze({ files: loaded.sourceSet.files, rootLabel: loaded.sourceSet.rootLabel, options: DEFAULT_ANALYSIS_OPTIONS }));
+        if (mine !== generation) return;
+      }
+    } catch (error) {
+      if (mine !== generation) return;
+      return restore(`The review of HauntMap's own change could not be analyzed (${error instanceof Error ? error.message : String(error)}). Reload the page.`, error);
+    }
+    const [beforeInv, afterInv] = investigations as [Investigation, Investigation];
+    const outcome = compareInvestigations(beforeInv, afterInv);
+    if (!outcome.ok) return restore(`The snapshots cannot be compared: ${outcome.error.message}. Reload the page.`);
+    const focus = firstOpenedLoop(afterInv, outcome.detail.openedLoops[0]);
+    const textOf = (sourceSet: { files: { path: string; text: string }[] }): Map<string, string> => new Map(sourceSet.files.map((f) => [f.path, f.text] as const));
+    if (previous === "active") leave();
+    set({ status: "idle" });
+    host.actions.openInvestigation(beforeInv, textOf(earlier.sourceSet), { demo: false });
+    const settled = await layoutSettled();
+    if (mine !== generation || settled === "failed") return;
+    await run({ kind: "investigation", snapshot: { label: afterInv.sourceLabel, investigation: afterInv, sourceText: textOf(newer.sourceSet) } }, host.getState().layout?.layoutKey ?? null, undefined, "own/before stays open.");
+    if (mine !== generation || state.status !== "active" || focus === undefined) return;
+    // The wings of the first new loop open on the newer side, and the first view frames the loop's rooms.
+    for (const wing of new Set(focus.modules.map(wingOf))) {
+      host.actions.expandWing(wing);
+      await layoutSettled();
+      if (mine !== generation) return;
+    }
+    set({ focus });
+  }
+
   /** Drop the comparison without touching the shown investigation. */
   function leave(): void {
     builderUnion = null;
@@ -328,6 +393,9 @@ export function createCompareStore(deps: CompareDeps): CompareStore {
     },
     compareWithPair() {
       return swallow(guarded(pair));
+    },
+    compareOwnChange() {
+      return swallow(guarded(ownChange));
     },
     compareWithIntake(kind) {
       const intake = deps.intake;

@@ -1,0 +1,16 @@
+{
+  "comment": "Written by hand from the two source folders. second is the tree of the second commit of tools/make-demo-repo.mjs (hauntmap-crew-app), third the tree of the third commit.",
+  "second": { "modules": ["src/orders.ts", "src/payments.ts", "src/receipts.ts"] },
+  "third": { "modules": ["src/notices.ts", "src/orders.ts", "src/payments.ts", "src/receipts.ts"] },
+  "cyclicComponentsBefore": 1,
+  "cyclicComponentsAfter": 1,
+  "changedModules": ["src/payments.ts", "src/receipts.ts"],
+  "addedModules": ["src/notices.ts"],
+  "removedRelations": [{ "from": "src/payments.ts", "to": "src/orders.ts", "specifier": "./orders", "line": 1 }],
+  "addedRelations": [
+    { "from": "src/notices.ts", "to": "src/receipts.ts", "specifier": "./receipts", "line": 1 },
+    { "from": "src/receipts.ts", "to": "src/notices.ts", "specifier": "./notices", "line": 1 }
+  ],
+  "closedLoops": [["src/orders.ts", "src/payments.ts", "src/orders.ts"]],
+  "openedLoops": [["src/notices.ts", "src/receipts.ts", "src/notices.ts"]]
+}

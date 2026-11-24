@@ -106,7 +106,7 @@ describe("bug 5: Revised manor as the newer side of an open investigation", () =
     });
     fireEvent.click(screen.getByRole("button", { name: "Compare revisions" }));
     const panel = screen.getByRole("region", { name: "Compare revisions" });
-    expect(within(panel).getAllByRole("button").map((b) => b.textContent)).toEqual(["Revised manor", "Bundled manor pair"]);
+    expect(within(panel).getAllByRole("button").map((b) => b.textContent)).toEqual(["Revised manor", "Bundled manor pair", "Review HauntMap's own change"]);
     await act(async () => {
       fireEvent.click(within(panel).getByRole("button", { name: "Revised manor" }));
       await flush();

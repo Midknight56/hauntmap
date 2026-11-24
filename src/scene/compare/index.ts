@@ -15,6 +15,8 @@ export interface ComparisonStyle {
   closingRelationIds: string[];
   earlierLabel: string;
   newerLabel: string;
+  /** The loop the first view of a comparison frames (the review of HauntMap's own change): its rooms and the relations between them. Absent otherwise. */
+  focusLoop?: { modules: string[]; relationIds: string[] };
 }
 
 export type ComparisonState = "default" | "comparison-changed" | "comparison-removed" | "comparison-added" | "hidden";

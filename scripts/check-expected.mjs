@@ -9,7 +9,7 @@ import { fileURLToPath } from "node:url";
 // Usage: node scripts/check-expected.mjs [sampleFolder ...]
 
 const REPO = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const DEFAULT_SAMPLES = ["manor/before", "manor/after", "annex"].map((name) => join(REPO, "public", "demo", ...name.split("/")));
+const DEFAULT_SAMPLES = ["manor/before", "manor/after", "annex", "own/before", "own/after"].map((name) => join(REPO, "public", "demo", ...name.split("/")));
 const EXTENSIONS = [".js", ".jsx", ".ts", ".tsx", ".mjs", ".mts"];
 const STATEMENT = [/from\s+["']/, /^\s*import\s+["']/, /\bimport\(\s*["']/];
 

@@ -3,13 +3,19 @@ import type { SourceFile, SourceSet } from "../../contracts/types";
 import type { AnalysisClient } from "../../workers/client";
 import type { InvestigationStore } from "../investigation/store";
 
-export type SampleId = "manor/before" | "manor/after" | "annex";
+/** `own/before` and `own/after` are the source of HauntMap at two saved versions (the review of its own change). */
+export type SampleId = "manor/before" | "manor/after" | "annex" | "own/before" | "own/after";
 
 export type SampleResult = { ok: true; sourceSet: SourceSet } | { ok: false; message: string };
 
 const labelOf = (id: SampleId): string => (id === "annex" ? "annex" : "manor");
 
+/** What the failure messages call the thing that did not load. */
+const isOwn = (id: SampleId): boolean => id === "own/before" || id === "own/after";
+export const OWN_CHANGE_NAME = "review of HauntMap's own change";
+
 function failure(id: SampleId, detail: string): { ok: false; message: string } {
+  if (isOwn(id)) return { ok: false, message: `The ${OWN_CHANGE_NAME} could not be loaded (${detail}). Reload the page.` };
   return { ok: false, message: `The ${labelOf(id)} sample could not be loaded (${detail}). Reload the page.` };
 }
 

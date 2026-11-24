@@ -88,3 +88,9 @@
     width: auto;
   }
 }
+/* The changed imports behind a loop route: set in from the route button, with the rule of the panel's other edges. */
+.compare-route-changes {
+  margin: 4px 0 8px 12px;
+  padding-left: 8px;
+  border-left: 2px solid var(--edge);
+}
