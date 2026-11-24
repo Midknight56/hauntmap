@@ -2,7 +2,7 @@
 
 ![The ghost walks a dependency loop through the haunted manor: rooms are files, doors are imports, the glowing corridor is a loop.](docs/acceptance/img/design-map-1920.png)
 
-Live app: https://hauntmap.midknight-ent-llc.workers.dev (no account, no install). Demo film, 2 minutes: https://youtu.be/7Larlko9x4M
+Live app: https://hauntmap.midknight-ent-llc.workers.dev (no account, no install). Demo film, 2 minutes 36 seconds: https://youtu.be/PhvPBKURsR0
 
 HauntMap is our Costume Contest entry: a haunting user interface that is polished and unforgettable, where the spooky design elements enhance the app's function. It turns the imports of a TypeScript or JavaScript project into a haunted manor you can walk through. Folders are wings, files are rooms, imports are doors, and a dependency loop is a glowing corridor that a ghost walks round and round. Kiro built it with spec driven development: nine specs, each with requirements, design and tasks, carried out in the Kiro CLI, the Kiro IDE and Kiro Web, plus a Kiro Crew app and a custom agent. It reads source text only and never runs it.
 
@@ -18,7 +18,7 @@ Category: Costume Contest.
 
 **Innovation/Idea.** The manor is not decoration: it is the data model. A file is a room you can enter, an import is a door with its line number, and a cycle is a corridor that returns to where it began. Rooms keep their place across two versions, so a change reads as one door closing. The same analysis runs in the browser and in the MCP server, so the agent that edits the code and the person who reads the map see the same facts.
 
-**Presentation.** The demo video (under three minutes, https://youtu.be/7Larlko9x4M) shows the whole journey in the release build: the tour, the loop and its ghost, the evidence behind a door, search, the Evidence view, the comparison and the live snapshot. The live app opens with no account and no install. This README and `docs/write-up.md` give a source for each figure.
+**Presentation.** The demo video (under three minutes, https://youtu.be/PhvPBKURsR0) shows the whole journey in the release build: the tour, the loop and its ghost, the evidence behind a door, search, the Evidence view, the comparison with its changed imports, the live snapshot and HauntMap reviewing its own code change. The live app opens with no account and no install. This README and `docs/write-up.md` give a source for each figure.
 
 ## Try it
 
