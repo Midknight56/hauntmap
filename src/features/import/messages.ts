@@ -83,6 +83,10 @@ export const savedListTitle = (n: number) => `Saved on this device (${n})`;
 export const openSaved = (label: string) => `Open ${label}`;
 export const forgetSaved = (label: string) => `Forget ${label}`;
 export const savedItem = (label: string, modules: number, savedOn: string, included: boolean) => `${label} \u00b7 ${plural(modules, "module")} \u00b7 saved ${savedOn} \u00b7 source text ${included ? "included" : "left out"}`;
+/** The date and the time (UTC) of a save, for the list entries that share a label with another save. */
+export const savedWhen = (savedAt: string) => `${savedAt.slice(0, 10)} ${savedAt.slice(11, 16)} UTC`;
+/** What tells two saves with one label apart in the names of their buttons. */
+export const savedTwin = (modules: number, savedOn: string, included: boolean) => ` (${plural(modules, "module")}, saved ${savedOn}, source text ${included ? "included" : "left out"})`;
 export const INCLUDE_SOURCE = "Include source text";
 
 // Labels of the dialog controls and sections (Requirements 2, 5, 6 and 10.2).

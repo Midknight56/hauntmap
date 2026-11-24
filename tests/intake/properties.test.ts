@@ -11,7 +11,7 @@ import * as githubText from "../../src/features/github/messages";
 import { SUBFOLDER_REJECTED, URL_FORMAT } from "../../src/features/github/messages";
 import { tooManyFiles } from "../../src/features/import/messages";
 import { capMessage, classify } from "../../src/features/import/review";
-import { createMemorySavedStore } from "../../src/features/import/saved";
+import { createMemorySavedStore, recordKey } from "../../src/features/import/saved";
 import { loadSourceSet, resolveRoot } from "../../packages/hauntmap-mcp/src/loader";
 import { createFakeFetch } from "./fakes";
 import { arbListing, arbRecord, arbTree, arbUrl, listingOf } from "./generators";
@@ -119,7 +119,7 @@ describe("P2 loader parity (2.3, I2)", () => {
 });
 
 describe("P8 saved round trip (5.2, 5.3)", () => {
-  it("put then list returns equal records newest first, delete removes one, and the same label replaces", async () => {
+  it("put then list returns equal records newest first, delete removes one, and the same investigation replaces", async () => {
     await fc.assert(
       fc.asyncProperty(fc.array(arbRecord, { minLength: 1, maxLength: 6 }), async (records) => {
         const store = createMemorySavedStore();
@@ -132,7 +132,8 @@ describe("P8 saved round trip (5.2, 5.3)", () => {
         expect(times).toEqual([...times].sort().reverse());
         const first = listed[0];
         if (first === undefined) return;
-        await store.delete(first.label);
+        // Changed with bug 2 of the outside test: a record is deleted by its key; every generated record here has the same modules, so one label is one key.
+        await store.delete(recordKey(first));
         expect((await store.list()).some((record) => record.label === first.label)).toBe(false);
         const replacement = { ...first, savedAt: "2031-01-01T00:00:00.000Z", sourceText: null };
         await store.put(first);

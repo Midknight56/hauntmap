@@ -1,4 +1,5 @@
 import { useId, type ReactElement } from "react";
+import { splitLines } from "../analysis/parser/lines";
 
 export const NO_SOURCE_TEXT = "Source not included in this snapshot; evidence is path, line and specifier.";
 
@@ -9,9 +10,7 @@ export interface ExcerptLine {
 
 /** The source line with two lines before and after, one-based. Empty when `line` is outside the text. */
 export function excerpt(text: string, line: number): ExcerptLine[] {
-  const lines = text.split(/\r\n|\r|\n/);
-  // A trailing line break does not start a line of its own.
-  if (lines.length > 1 && lines[lines.length - 1] === "") lines.pop();
+  const lines = splitLines(text);
   if (!Number.isInteger(line) || line < 1 || line > lines.length) return [];
   const first = Math.max(1, line - 2);
   const last = Math.min(lines.length, line + 2);

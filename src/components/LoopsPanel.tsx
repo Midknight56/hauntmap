@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, type ReactElement } from "react";
-import type { Preset } from "../contracts/types";
+import type { OmittedLoops, Preset } from "../contracts/types";
 import type { InvestigationStore } from "../features/investigation/store";
 import { useViewState } from "./useStore";
 
@@ -10,6 +10,13 @@ export const DYNAMIC_INCLUSIVE_SENTENCE = "This preset also includes literal dyn
 /** The sentence that states what a preset adds, or null for the default preset (7.3). */
 export function presetSentence(preset: Preset): string | null {
   return preset === "type-inclusive" ? TYPE_INCLUSIVE_SENTENCE : preset === "dynamic-inclusive" ? DYNAMIC_INCLUSIVE_SENTENCE : null;
+}
+
+/** The label of the entry that says how many loops of a group the list leaves out. */
+export function omittedLabel(omitted: OmittedLoops): string {
+  const where = `the ${omitted.members.length} modules around ${omitted.members[0]}`;
+  if (omitted.count === 0) return `The search among ${where} stopped at its limit, so more loops may exist.`;
+  return `${omitted.atLeast ? "And at least" : "And"} ${omitted.count} more ${omitted.count === 1 ? "loop" : "loops"} among ${where}${omitted.atLeast ? "; the search stopped at its limit" : ""}.`;
 }
 
 /** `1 loop`, `0 loops`, `2 loops`: the plural is for zero and for two or more. */
@@ -37,11 +44,19 @@ export function LoopsPanel({ store }: { store: InvestigationStore }): ReactEleme
   if (panel.kind !== "loops") return null;
   const sentence = presetSentence(state.preset);
   const components = panel.report?.components ?? [];
+  const omitted = panel.report?.omitted ?? [];
+  const total = components.length + omitted.reduce((sum, group) => sum + group.count, 0);
+  // Two routes can pass through the same modules in another order; then each label also gives its order.
+  const sameMembers = (a: string[], b: string[]): boolean => a.length === b.length && a.every((id, i) => id === b[i]);
+  const labelOf = (component: (typeof components)[number]): string =>
+    components.filter((other) => sameMembers(other.members, component.members)).length > 1
+      ? `${componentLabel(component.members)}, in this order: ${[...component.witness.modules, component.witness.modules[0]].join(" \u2192 ")}`
+      : componentLabel(component.members);
   return (
     <section className="result-panel loops-panel" aria-labelledby={headingId}>
       <div className="panel-head">
         <h2 id={headingId} ref={heading} tabIndex={-1}>{`Dependency loops (${state.preset})`}</h2>
-        {panel.report === null ? null : <p className="panel-count">{countWords(components.length)}</p>}
+        {panel.report === null ? null : <p className="panel-count">{countWords(total)}</p>}
       </div>
       {panel.error !== null ? <p>{panel.error}</p> : null}
       {sentence === null ? null : <p>{sentence}</p>}
@@ -49,11 +64,14 @@ export function LoopsPanel({ store }: { store: InvestigationStore }): ReactEleme
         <>
           <ul aria-label="Loops" className="loop-list">
             {components.map((component, index) => (
-              <li key={component.members.join("\u0000")}>
+              <li key={component.witness.modules.join("\u0000")}>
                 <button type="button" aria-current={panel.chosen === index ? "true" : undefined} onClick={() => store.actions.chooseLoop(index)}>
-                  {componentLabel(component.members)}
+                  {labelOf(component)}
                 </button>
               </li>
+            ))}
+            {omitted.map((group) => (
+              <li key={`more ${group.members.join("\u0000")}`}>{omittedLabel(group)}</li>
             ))}
           </ul>
         </>

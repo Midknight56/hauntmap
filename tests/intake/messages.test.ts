@@ -21,6 +21,8 @@ const SAMPLES: Record<string, unknown[][]> = {
   opened: [["local:sample"]],
   forgot: [["local:sample"]],
   savedItem: [["local:sample", 3, "2026-11-19", true], ["local:sample", 1, "2026-11-19", false]],
+  savedWhen: [["2026-11-19T10:05:00.000Z"]],
+  savedTwin: [[3, "2026-11-19 10:05 UTC", true], [1, "2026-11-19 10:05 UTC", false]],
   savedInvalid: [["local:sample", "schemaVersion must be 1"]],
   graphNotJson: [["Unexpected end of input"]],
   graphInvalid: [["schemaVersion must be 1"]],

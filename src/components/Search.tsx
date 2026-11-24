@@ -31,6 +31,18 @@ export function Search({ store }: { store: InvestigationStore }): ReactElement {
   const noMatch = listed && total === 0;
   const optionId = (index: number): string => `${listId}-option-${index}`;
 
+  // The results close when the visitor leaves search by changing the view; leaving by focus and by Escape close them below.
+  useEffect(() => {
+    setOpen(false);
+    setActive(null);
+  }, [state.activeView]);
+
+  // The active match is always in view, whichever key made it active.
+  useEffect(() => {
+    if (!open || active === null) return;
+    document.getElementById(optionId(active))?.scrollIntoView?.({ block: "nearest" });
+  }, [open, active, shown]);
+
   // The no-match message also goes to the status region, once for each query.
   useEffect(() => {
     if (listed && total === 0) store.actions.setStatus(noMatchText(query));
@@ -41,6 +53,11 @@ export function Search({ store }: { store: InvestigationStore }): ReactElement {
     setOpen(false);
     setActive(null);
     document.getElementById(INSPECTOR_HEADING_ID)?.focus();
+  };
+
+  const close = (): void => {
+    setOpen(false);
+    setActive(null);
   };
 
   const onKeyDown = (event: KeyboardEvent<HTMLInputElement>): void => {
@@ -55,6 +72,13 @@ export function Search({ store }: { store: InvestigationStore }): ReactElement {
         if (!listed) return;
         event.preventDefault();
         setActive(shown.length === 0 ? null : active === null ? shown.length - 1 : Math.max(0, active - 1));
+        break;
+      case "Home":
+      case "End":
+        // Once a match is active, Home and End go to the first and the last match; before that they move the text caret.
+        if (!listed || active === null || shown.length === 0) return;
+        event.preventDefault();
+        setActive(event.key === "Home" ? 0 : shown.length - 1);
         break;
       case "Enter": {
         const id = active === null ? undefined : shown[active];
@@ -74,7 +98,19 @@ export function Search({ store }: { store: InvestigationStore }): ReactElement {
   };
 
   return (
-    <span className="search">
+    <span
+      className="search"
+      // Focus leaving the box and its list closes the list, and so does Escape anywhere inside it.
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget as Node | null)) close();
+      }}
+      onKeyDown={(event) => {
+        if (event.key === "Escape" && listed) {
+          event.preventDefault();
+          close();
+        }
+      }}
+    >
       <input
         type="text"
         role="combobox"
@@ -95,7 +131,8 @@ export function Search({ store }: { store: InvestigationStore }): ReactElement {
         onKeyDown={onKeyDown}
       />
       {listed ? (
-        <div className="search-popup">
+        // A press inside the list must not move focus out of the search, or the blur would close the list before the click.
+        <div className="search-popup" onMouseDown={(event) => event.preventDefault()}>
           <p className="search-count">{noMatch ? noMatchText(query) : matchCountText(shown.length, total)}</p>
           {noMatch ? null : (
             <ul id={listId} role="listbox" aria-label="Matching modules">

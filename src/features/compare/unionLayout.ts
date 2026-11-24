@@ -326,18 +326,26 @@ export function extendLayout(
     }
   }
 
-  // 3. One pass over the grown wings, in rank order: the wings under a grown wing move down by its growth.
-  const grown = wings.filter((w) => oldHeight.has(w.wing) && w.h > (oldHeight.get(w.wing) as number)).sort((a, b) => a.rank - b.rank || compareText(a.wing, b.wing));
+  // 3. The wings under a grown wing move down only as far as they must: a wing keeps its place while the wings above it,
+  //    grown or moved, end above it by at least the gap they had (at most NEW_WING_GAP). Wings are taken from the top down, so
+  //    a wing that moves pushes the ones under it in the same pass. A new room that fits in the space under its wing moves
+  //    nothing (bug 10 of the outside test).
+  const originalTop = new Map(wings.map((w) => [w.wing, w.y] as const));
+  const newTop = new Map<string, number>();
   const shift = new Map<string, number>();
-  const at = (w: WingBox): number => w.y + (shift.get(w.wing) ?? 0);
-  for (const g of grown) {
-    const was = oldHeight.get(g.wing) as number;
-    const growth = g.h - was;
-    const originalBottom = at(g) + was;
-    for (const other of wings) {
-      if (other === g || at(other) < originalBottom || !overlapsX(other, g)) continue;
-      shift.set(other.wing, (shift.get(other.wing) ?? 0) + growth);
+  const fromTop = [...wings].sort((a, b) => a.y - b.y || a.rank - b.rank || compareText(a.wing, b.wing));
+  for (const lower of fromTop) {
+    let top = lower.y;
+    for (const upper of fromTop) {
+      if (upper === lower || !newTop.has(upper.wing) || !overlapsX(upper, lower)) continue;
+      const upperTop = originalTop.get(upper.wing) as number;
+      const was = oldHeight.get(upper.wing) ?? upper.h;
+      const gap = lower.y - (upperTop + was);
+      if (gap < 0) continue;
+      top = Math.max(top, (newTop.get(upper.wing) as number) + upper.h + Math.min(gap, NEW_WING_GAP));
     }
+    newTop.set(lower.wing, top);
+    if (top !== lower.y) shift.set(lower.wing, top - lower.y);
   }
   const movedRoomIds: string[] = [];
   for (const wing of wings) {

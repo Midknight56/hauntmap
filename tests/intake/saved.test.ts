@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { createMemorySavedStore, createSavedStore, recordSize } from "../../src/features/import/saved";
+import { createMemorySavedStore, createSavedStore, recordKey, recordSize } from "../../src/features/import/saved";
 import type { SavedRecord } from "../../src/features/import/types";
 import { liveInvestigation } from "./graphHelpers";
 
@@ -34,11 +34,13 @@ describe("the memory store (5.2, 5.3)", () => {
     expect((await store.list()).map((r) => r.label)).toEqual(["local:new", "local:mid", "local:old"]);
   });
 
-  it("deletes by label and ignores a label that is not there", async () => {
+  // Changed with bug 2 of the outside test: a record is deleted by its own key (`recordKey`), not by its label, because two saves may share a label.
+  it("deletes by key and ignores a key that is not there", async () => {
     const store = createMemorySavedStore();
-    await store.put(record("local:a", "2026-11-19T10:00:00.000Z"));
+    const a = record("local:a", "2026-11-19T10:00:00.000Z");
+    await store.put(a);
     await store.put(record("local:b", "2026-11-19T11:00:00.000Z"));
-    await store.delete("local:a");
+    await store.delete(recordKey(a));
     await store.delete("local:missing");
     expect((await store.list()).map((r) => r.label)).toEqual(["local:b"]);
   });
