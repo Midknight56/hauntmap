@@ -1,0 +1,38 @@
+$ kiro-cli powers install power\public-entry-audit
+Installed power "public-entry-audit"
+
+$ kiro-cli chat --v3 --no-interactive --trust-workspace --trust-tools="kiro_powers,@public-entry-audit" "Run a public entry audit on the current folder. Use src/config/index.ts as the public entry point. List every outside import that bypasses it and every one that uses it. Give the source file, line and target for each."
+[tool] Kiro Powers
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Tool Load
+[tool] status: Completed
+[tool] @public-entry-audit/public-entry-audit/audit_public_entry
+[tool] status: Pending
+[tool] status: InProgress
+[tool] status: Completed
+Audit of `src` with entry `config/index.ts`: 6 imports bypass the entry and 1 uses it. File paths are relative to `src`.
+
+**Bypass the entry (6)**
+
+| Source file | Line:Col | Specifier | Target |
+|---|---|---|---|
+| notifications/mailer.ts | 3:1 | `../config/env` | config/env.ts |
+| orders/cart.ts | 3:1 | `../config/limits` | config/limits.ts |
+| orders/discounts.ts | 1:1 | `../config/flags` | config/flags.ts |
+| orders/shipping.ts | 1:1 | `../config/limits` | config/limits.ts |
+| payments/fees.ts | 1:1 | `../config/limits` | config/limits.ts |
+| payments/gateway.ts | 1:1 | `../config/env` | config/env.ts |
+
+**Use the entry (1)**
+
+| Source file | Line:Col | Specifier | Target |
+|---|---|---|---|
+| shared/logger.ts | 1:1 | `../config` | config/index.ts |
+
+The scan reported 1 diagnostic, so at least one import could not be resolved and is missing from both lists. The tool returned no details on it, so I can't say which file it affects.
+
+
+
+$ kiro-cli powers uninstall public-entry-audit
+Uninstalled power "public-entry-audit"

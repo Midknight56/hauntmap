@@ -85,8 +85,8 @@ describe("the scan itself", () => {
 describe("packages/hauntmap-mcp/src", () => {
   const files = sourceFiles(PACKAGE_SRC);
 
-  it("has the five source files of the design", () => {
-    expect(files.map((f) => f.slice(PACKAGE_SRC.length + 1)).sort()).toEqual(["cli.ts", "errors.ts", "index.ts", "loader.ts", "tools.ts"]);
+  it("has the five source files of the design and the entry of the power public-entry-audit", () => {
+    expect(files.map((f) => f.slice(PACKAGE_SRC.length + 1)).sort()).toEqual(["cli.ts", "errors.ts", "index.ts", "loader.ts", "public-entry-audit.ts", "tools.ts"]);
   });
 
   it("1.1 imports analysis only through the allowed files, no scene, features or components, no parser package", () => {

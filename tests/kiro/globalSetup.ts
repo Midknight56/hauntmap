@@ -21,7 +21,7 @@ function newestMtime(dir: string): number {
 }
 
 export default function setup(): void {
-  const outputs = [join(PACKAGE, "dist", "index.js"), join(PACKAGE, "dist", "cli.js")];
+  const outputs = [join(PACKAGE, "dist", "index.js"), join(PACKAGE, "dist", "cli.js"), join(PACKAGE, "dist", "public-entry-audit.js")];
   const sources = Math.max(newestMtime(join(PACKAGE, "src")), newestMtime(join(REPO, "src")), statSync(join(PACKAGE, "build.mjs")).mtimeMs);
   const stale = outputs.some((output) => !existsSync(output) || statSync(output).mtimeMs < sources);
   if (!stale) return;

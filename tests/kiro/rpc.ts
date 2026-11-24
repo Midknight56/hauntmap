@@ -22,8 +22,8 @@ export class RpcProcess {
   private readonly failures = new Map<number, (error: Error) => void>();
   exited: string | null = null;
 
-  constructor(script: string, cwd: string) {
-    this.child = spawn(process.execPath, [script], { cwd, stdio: ["pipe", "pipe", "pipe"] });
+  constructor(script: string, cwd: string, extra: { args?: string[]; env?: NodeJS.ProcessEnv } = {}) {
+    this.child = spawn(process.execPath, extra.args ?? [script], { cwd, env: extra.env ?? process.env, stdio: ["pipe", "pipe", "pipe"] });
     this.child.stdout.setEncoding("utf8");
     this.child.stderr.setEncoding("utf8");
     this.child.stdout.on("data", (chunk: string) => {

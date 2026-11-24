@@ -1,0 +1,17 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "public-entry-audit": {
+      "type": "stdio",
+      "command": "node",
+      "args": [
+        "-e",
+        "const { pathToFileURL } = require('node:url'); const dist = process.env.HAUNTMAP_AUDIT_DIST; const work = process.env.HAUNTMAP_WORKSPACE; if (!dist || !work) { console.error('public-entry-audit power: set HAUNTMAP_AUDIT_DIST to packages/hauntmap-mcp/dist/public-entry-audit.js and HAUNTMAP_WORKSPACE to the folder you open in Kiro.'); process.exit(1); } process.chdir(work); import(pathToFileURL(dist).href);"
+      ],
+      "env": {
+        "HAUNTMAP_AUDIT_DIST": "${HAUNTMAP_AUDIT_DIST}",
+        "HAUNTMAP_WORKSPACE": "${HAUNTMAP_WORKSPACE}"
+      }
+    }
+  }
+}

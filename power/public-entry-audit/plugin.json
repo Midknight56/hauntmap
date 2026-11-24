@@ -1,0 +1,11 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "public-entry-audit",
+  "version": "1.0.0",
+  "description": "Find imports that reach past a folder’s public entry point. Show each caller, source line and target file.",
+  "author": {
+    "name": "HauntMap"
+  },
+  "keywords": ["public entry audit", "public entry point", "deep imports"],
+  "license": "MIT"
+}
