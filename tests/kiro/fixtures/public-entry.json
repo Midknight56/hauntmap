@@ -1,0 +1,14 @@
+{
+    "files":  {
+                  "app/config/index.ts":  "export * from \"./env\";\n",
+                  "app/config/env.ts":  "export const env = 1;\n",
+                  "app/config/flags.ts":  "export const flags = 2;\n",
+                  "app/config/types.ts":  "export type Settings = { a: number };\n",
+                  "app/config/deep/secret.ts":  "export const secret = 3;\n",
+                  "app/config/uses.ts":  "import { secret } from \"./deep/secret\";\nexport const s = secret;\n",
+                  "app/config-old/legacy.ts":  "export const legacy = 1;\n",
+                  "app/features/a.ts":  "import { env } from \"../config/env\";\nimport { env as again } from \"../config/env\";\nimport type { Settings } from \"../config/types\";\nimport { legacy } from \"../config-old/legacy\";\nimport { cfg } from \"../config\";\nimport { gone } from \"../config/missing\";\nexport const all = [env, again, legacy, cfg, gone];\nexport type Kept = Settings;\n",
+                  "app/features/b.ts":  "export { secret } from \"../config/deep/secret\";\nexport const load = () =\u003e import(\"../config/flags\");\n",
+                  "app/features/c.ts":  "export type { Settings } from \"../config/types\";\n"
+              }
+}
