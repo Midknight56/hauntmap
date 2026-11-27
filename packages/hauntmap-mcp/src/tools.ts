@@ -1,5 +1,5 @@
 import process from "node:process";
-import { analyze, DEFAULT_ANALYSIS_OPTIONS, findCycles, selectSources, trace } from "../../../src/analysis/index";
+import { analyze, DEFAULT_ANALYSIS_OPTIONS, findCycles, selectSources, sortEntrance, trace } from "../../../src/analysis/index";
 import type { HashFn } from "../../../src/analysis/index";
 import { compareInvestigations } from "../../../src/analysis/graph/compare";
 import type { AnalysisOptions, ComparisonResult, CycleReport, Diagnostic, Investigation, Preset, SourceSet, TraceResult } from "../../../src/contracts/types";
@@ -172,16 +172,11 @@ export interface PublicEntryAudit {
   diagnosticCount: number;
 }
 
-function compareRows(a: AuditRow, b: AuditRow): number {
-  if (a.from !== b.from) return a.from < b.from ? -1 : 1;
-  return a.line - b.line || a.column - b.column;
-}
-
 /**
  * Reads each resolved local import from outside the folder of `entry` into that folder. A target equal to
  * `entry` goes to `viaEntry`, any other target inside the folder to `bypasses`. The folder is matched by whole
  * path segments, so `config-old` is not inside `config`. The list is the `imports` of analyzeTool, one row for
- * each source location.
+ * each source location. The rule is `sortEntrance` of src/analysis, the one the wing panel of the app also uses.
  */
 export async function auditPublicEntryTool(ctx: ToolContext, args: unknown): Promise<ToolResult<PublicEntryAudit>> {
   const parsed = parseArgs(args, ["root", "entry"] as const);
@@ -193,18 +188,10 @@ export async function auditPublicEntryTool(ctx: ToolContext, args: unknown): Pro
   if (!analyzed.value.modules.some((candidate) => candidate.id === entry)) {
     return failure("module-not-found", `Entry "${entry}" is not in the analysis of "${root}"; it is a path relative to the root, such as src/config/index.ts.`);
   }
-  const slash = entry.lastIndexOf("/");
-  const inside = (id: string): boolean => (slash < 0 ? true : id.startsWith(entry.slice(0, slash + 1)));
-  const bypasses: AuditRow[] = [];
-  const viaEntry: AuditRow[] = [];
-  for (const record of analyzed.value.imports) {
-    if (record.resolution !== "local" || record.to === null) continue;
-    if (inside(record.from) || !inside(record.to)) continue;
-    const found: AuditRow = { from: record.from, line: record.line, column: record.column, specifier: record.specifier, to: record.to };
-    (record.to === entry ? viaEntry : bypasses).push(found);
-  }
-  bypasses.sort(compareRows);
-  viaEntry.sort(compareRows);
+  const sorted = sortEntrance(analyzed.value.imports, entry);
+  const toRow = (record: (typeof sorted.bypasses)[number]): AuditRow => ({ from: record.from, line: record.line, column: record.column, specifier: record.specifier, to: record.to as string });
+  const bypasses = sorted.bypasses.map(toRow);
+  const viaEntry = sorted.viaEntry.map(toRow);
   return {
     ok: true,
     value: { bypasses, viaEntry, bypassCount: bypasses.length, viaEntryCount: viaEntry.length, diagnosticCount: analyzed.value.diagnostics.length },

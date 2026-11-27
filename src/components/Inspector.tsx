@@ -3,9 +3,11 @@ import type { ImportRecord, Investigation } from "../contracts/types";
 import { getCompareStore } from "../features/compare/register";
 import { analysisApi, type AnalysisApi } from "../features/investigation/analysisApi";
 import { compareText, languageLabel, occurrencesOf, presetLine, relationHeading, relationSentence, targetText } from "../features/investigation/facts";
+import { wingEntrance } from "../features/investigation/entrance";
 import type { InvestigationStore, ViewState } from "../features/investigation/store";
 import { boundaryRelations, drawnRelations, wingOf, wingsOf } from "../features/investigation/wings";
 import { EvidenceTrail } from "./EvidenceTrail";
+import { Entrance } from "./Entrance";
 import { NamedList } from "./NamedList";
 import { relationTip, selectRelation } from "./selecting";
 import { SourceExcerpt } from "./SourceExcerpt";
@@ -146,6 +148,7 @@ function WingCard({ store, state }: { store: InvestigationStore; state: ViewStat
   const selection = state.selection;
   const wing = selection.kind === "wing" ? selection.wing : "";
   const entry = useMemo(() => wingsOf(inv).find((w) => w.wing === wing), [inv, wing]);
+  const entrance = useMemo(() => wingEntrance(inv, wing), [inv, wing]);
   if (entry === undefined) return <p>{`${wing} is not a wing of this investigation.`}</p>;
   const expanded = state.expandedWings.includes(wing);
   return (
@@ -162,6 +165,7 @@ function WingCard({ store, state }: { store: InvestigationStore; state: ViewStat
           </button>
         )}
       </div>
+      {entrance === null ? null : <Entrance key={wing} store={store} wing={wing} data={entrance} />}
     </>
   );
 }

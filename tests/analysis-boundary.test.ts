@@ -271,11 +271,11 @@ describe("check 2: nothing outside src/analysis and src/contracts implements the
 describe("src/analysis/index.ts, the only export file (requirement 9.1)", () => {
   it("re-exports DEFAULT_ANALYSIS_OPTIONS and the functions of the design", () => {
     expect(analysis.DEFAULT_ANALYSIS_OPTIONS).toBe(DEFAULT_ANALYSIS_OPTIONS);
-    for (const name of ["selectSources", "analyze", "findCycles", "trace", "occurrenceId", "relationId"] as const) {
+    for (const name of ["selectSources", "analyze", "findCycles", "trace", "occurrenceId", "relationId", "entranceOf", "sortEntrance"] as const) {
       expect(typeof analysis[name]).toBe("function");
     }
     expect(Object.keys(analysis).sort()).toEqual(
-      ["DEFAULT_ANALYSIS_OPTIONS", "analyze", "findCycles", "occurrenceId", "relationId", "selectSources", "trace"].sort(),
+      ["DEFAULT_ANALYSIS_OPTIONS", "analyze", "entranceOf", "findCycles", "occurrenceId", "relationId", "selectSources", "sortEntrance", "trace"].sort(),
     );
   });
 

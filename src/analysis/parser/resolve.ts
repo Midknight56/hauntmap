@@ -24,7 +24,8 @@ export function buildModuleIndex(ids: readonly string[]): ModuleIndex {
 }
 
 const SUFFIXES = [".ts", ".tsx", ".mts", ".js", ".jsx", ".mjs"];
-const INDEX_FILES = ["index.ts", "index.tsx", "index.js", "index.jsx"];
+/** The index files a directory import tries, in order (also read by `entranceOf`, the public entrance rule). */
+export const INDEX_FILES: readonly string[] = ["index.ts", "index.tsx", "index.js", "index.jsx"];
 const JS_TO_TS: Record<string, string[]> = { ".js": [".ts", ".tsx"], ".mjs": [".mts"] };
 
 // An npm package name: an optional @scope/, then a name that starts with a letter or digit,

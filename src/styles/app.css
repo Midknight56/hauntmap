@@ -771,6 +771,22 @@ button.toolbar-main {
   margin: 8px 0;
 }
 
+/* The public entrance of a wing: two counts, and the import rows behind a button when there are more than six. */
+.inspector .entrance > button {
+  margin: 12px 0 0;
+}
+
+.inspector .entrance h4 {
+  margin: 12px 0 0;
+  font-size: 16px;
+  line-height: 1.3;
+  color: var(--ink);
+}
+
+.inspector .entrance li {
+  margin: 12px 0 0;
+}
+
 /* The source excerpt: the cited line has a candle bar. */
 .excerpt ol {
   background: var(--floor);
